@@ -1,0 +1,4290 @@
+/*!
+ * Roam Research Theme & Optimizations
+ * Copyright (c) 2026 Axiom
+ * Licensed under the MIT License
+ */
+/* ========================================================= */
+/* 1. CSS Variables（日间 :root + 夜间 .rm-dark-theme；格式/顺序对齐 lesswrong.css）        */
+/* 已比对 system.css：无同名变量（system 仅 --primary-color/--s1/--dark-* 等），本块全部保留 */
+/* 去重说明：本文件已相对 blueprint.css / site.css 做布局属性去重，仅保留字体/颜色及独有声明。 */
+/* ========================================================= */
+
+/* 引用字体尺寸校正：仅放大英文 Calligraph421 BT，不影响中文 */
+@font-face {
+    font-family: "Calligraph421 Adjusted";
+    src: local("Calligraph421 BT Roman"), local("Calligraph421 BT");
+    font-weight: normal;
+    font-style: normal;
+    size-adjust: 115%;
+}
+
+:root,
+.roam-app {
+    /* Typography - Humanist Endgame 字栈 (门面/骨架/血肉/呼吸/眉批/代码) */
+    --title-font: "Domaine Display", "Playfair Display", "方正清刻本悦宋 简繁", "Aa古典明朝楷 (非商业使用)", "方正柳公权楷书", "Kaiti SC", "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    --heading-font: "Tiempos Headline", "Georgia", "Aa古典明朝楷 (非商业使用)", "方正清刻本悦宋 简繁", "Aa古典明朝楷", "Songti SC", "STSong", "华文宋体", "Noto Serif SC", serif;
+    --body-font: "Tiempos Text", "Palatino Linotype", "HYXuanSong", "汉仪玄宋", "方正屏显雅宋_GBK", "Songti SC", "STSong", "华文宋体", "Noto Serif SC", serif;
+    --quote-font: "Calligraph421 Adjusted", "Calligraph421 BT", "文悦古典明朝体 简入繁出 (需授权)", "文悦古典明朝体", "Kaiti SC", "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    --tag-font: "Cronos Pro", "文悦莺黑 简繁 (需授权)", "文悦莺黑简繁（需授权）", "文悦莺黑 简繁（需授权）", "文悦莺黑简繁", "方正悠黑", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --code-font: "Operator Mono", "LXGW WenKai Mono", "CaskaydiaCove Nerd Font", monospace;
+    --ui-font: "Ideal Sans", "方正艺黑简体", "方正艺黑", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    /* 局部字体：仅在 1 处使用，抽变量仅为集中管理，不改变字体栈值 */
+    --title-italic-font: "Arno Pro Display", "Arno Pro", serif;
+    --sidebar-title-font: "Felix Titling", "方正清刻本悦宋 简繁", serif;
+    --quote-italic-font: "Garamond Premier Pro", "Garamond", serif;
+
+    /* Day Mode - 黑/灰系：页面标题/正文/引用/H1-H3（有层次）；彩色系：标签/双链/外链（色相环隔开） */
+    --m-bg: #F3F9F1;
+    /* 苍艾 - 核心背景（固定） */
+    --m-surface: #F3F9F1;
+    /* 苍艾（固定） */
+    --m-text: #161B22;
+    /* 墨色 - 正文 */
+    --m-ink: #2B2B2B;
+    /* 皂色 - 边框/阴影 */
+    --m-text-muted: #4F5B66;
+    /* 墨灰 */
+    --m-primary: #536B48;
+    --solid-primary-bg: var(--m-primary);
+    /* 竹青 - 主色 */
+    --m-secondary: #D3B17D;
+    /* 枯黄 - 辅助色 */
+    --m-sidebar-title: var(--m-primary);
+    /* 黑色/灰色系（层次：由深到浅） */
+    --m-title-display: #6F4650;
+    /* 绛红 - 页面标题（红紫系，与蓝H1/绿H2/褐H3色相分离） */
+    --m-heading-h1: #405470;
+    /* 绀蓝 - H1（深蓝，醒目权威） */
+    --m-heading-h2: #426054;
+    /* 苍翠 - H2（深绿青，呼应竹青主色） */
+    --m-heading-h3: #70604C;
+    /* 赭色 - H3（暖褐，冷暖对比） */
+    --m-blockquote: #2B2B2B;
+    /* 皂色 - 引用块正文（高雅深色） */
+    --m-blockquote-bar: #496F85;
+    /* 靛青 - 引用块竖条（高雅显眼） */
+    --m-blockquote-bar-hover: #36596E;
+    /* 靛青加深 - 引用块竖条 hover */
+    /* 彩色系（黄 / 蓝 / 红紫，色相环不临近，标签避绿不撞背景） */
+    --m-page-tag: #75878A;
+    /* 苍色 - 弱化标签区 */
+    --m-tag: #8F5A2A;
+    /* 琥珀 - 标签（黄色系） */
+    --m-tag-hover: #7B4A22;
+    /* 琥珀加深 - 标签 hover */
+    /* 学术标签（Academic Tag）日间 */
+    --tag-text-color: #1a1a1a;
+    --tag-border-color: #333;
+    --tag-hover-bg: rgba(0, 0, 0, 0.03);
+    --tag-font-weight: 600;
+    /* Links 专用（不与 blockquote-bar / sidebar-star / tag / 高亮 重复） */
+    --m-page-ref: #176F68;
+    /* 青绿 - 双链（teal，与主色/引用条/侧栏星标区分） */
+    --m-page-ref-hover: #125B56;
+    /* 深青绿 - 双链 hover */
+    --m-link: #6C548C;
+    /* 紫 - 外链（violet，与绛紫/高亮系区分） */
+    --m-link-hover: #574173;
+    /* 深紫 - 外链 hover */
+    /* 其他 */
+    --m-reference-strong: #246D59;
+    /* 青碧 - 引用区 strong */
+    --m-sidebar-star: #496F85;
+    /* 靛青 */
+    --m-checkbox-checked: #21A675;
+    /* 松柏绿 */
+    --m-code-selection: #D6ECF0;
+    /* 月白 */
+    --m-on-accent: #F2ECDE;
+    /* 缟 */
+    --m-highlight-underline: #F2BE45;
+    /* 赤金 - 黄色系（下划线/强调） */
+    --m-highlight-yellow: #EAD79A;
+    /* 缃色 - 黄色系（高亮底色，2026-09 由桃红粉系改为黄系） */
+    --m-highlight-green: #EED8E5;
+    /* 藕荷 - 粉色系 */
+    --m-highlight-blue: #FFCABE;
+    /* 粉红 - 粉色系 */
+    --m-highlight-red: #F39BA2;
+    /* 嫣红 - 粉色系 */
+    --m-highlight-purple: #DEBDE0;
+    /* 绛紫亮 - 粉色系 */
+    --m-highlight-orange: #E88894;
+    /* 海棠红 - 粉色系 */
+    --m-sidebar-icon: #3D3B4F;
+    /* 玄色 */
+    --m-sidebar-title-day: #3F6A4F;
+    /* 松花绿 */
+    --m-sidebar-star-day: #49677D;
+    /* 靛蓝 */
+    --m-warn: #D23B3B;
+    --solid-warn-bg: #B93838;
+    --solid-warn-hover-bg: #AE3333;
+    /* 丹 - 警示 */
+    --m-popover: var(--m-surface);
+
+    /* 映射到既有主题语义变量（bc/co 顺序） */
+    --bg-color: var(--m-bg);
+    --page-color: var(--m-surface);
+    --text-color: var(--m-text);
+    --light-text-color: var(--m-text-muted);
+    --page-tag-color: var(--m-page-tag);
+    --color-primary: var(--m-primary);
+    --color-secondary: var(--m-secondary);
+    /* Hover derivations (oklch, mode-agnostic) */
+    --hover-primary-soft: oklch(from var(--m-primary) l c h / 0.10);
+    --hover-primary: oklch(from var(--m-primary) l c h / 0.14);
+    --hover-primary-strong: oklch(from var(--m-primary) l c h / 0.25);
+    --hover-secondary: oklch(from var(--m-secondary) l c h / 1);
+    --color-primary-light: var(--hover-primary);
+    --color-primary-highlight: var(--hover-primary-soft);
+    --color-subtle-border: oklch(from var(--m-text) l c h / 0.16);
+    --title-display-color: var(--m-title-display);
+    --heading-h1-color: var(--m-heading-h1);
+    --heading-h2-color: var(--m-heading-h2);
+    --heading-h3-color: var(--m-heading-h3);
+    --blockquote-text: var(--m-blockquote);
+    --reference-strong-color: var(--m-reference-strong);
+    --block-highlight-bg: oklch(from var(--m-primary) l c h / 0.18);
+    --sidebar-title-color: var(--m-sidebar-title);
+    --sidebar-star-color: var(--m-sidebar-star);
+    --reference-title-color: var(--m-primary);
+    --checkbox-checked-color: var(--m-checkbox-checked);
+    --tree-node-color: var(--m-primary);
+    --code-selection-color: var(--m-code-selection);
+
+    /* Component Backgrounds (bc) */
+    --code-bg: oklch(from var(--m-text) l c h / 0.04);
+    --inline-code-bg: oklch(from var(--m-page-ref) l c h / 0.10);
+    --inline-code-color: var(--m-tag);
+    --embed-bg: oklch(from var(--m-text) l c h / 0.03);
+    --embed-hover-bg: oklch(from var(--m-text) l c h / 0.06);
+    --reference-item-bg: oklch(from var(--m-primary) l c h / 0.06);
+    --reference-item-hover-bg: oklch(from var(--m-primary) l c h / 0.12);
+    --kanban-column-bg: oklch(from var(--m-text) l c h / 0.03);
+    --kanban-card-bg: oklch(from var(--m-primary) l c h / 0.05);
+    --kanban-card-hover-bg: oklch(from var(--m-primary) l c h / 0.10);
+
+    /* Shadows / Focus / Selection / Scrollbar (sd) */
+    --shadow-soft: 0 6px 18px oklch(from var(--m-ink) l c h / 0.12);
+    --shadow-floating: 0 10px 30px oklch(from var(--m-ink) l c h / 0.16);
+    --focus-ring: 0 0 0 3px oklch(from var(--m-primary) l c h / 0.28);
+    --selection-bg: oklch(from var(--m-primary) l c h / 0.30);
+    --selection-text: var(--m-ink);
+    --scrollbar-track: oklch(from var(--m-text) l c h / 0.06);
+    --scrollbar-thumb: oklch(from var(--m-primary) l c h / 0.35);
+    --scrollbar-thumb-hover: oklch(from var(--m-primary) l c h / 0.52);
+    --on-accent: var(--m-on-accent);
+
+    /* Popover (bc / border / sd) */
+    --popover-bg: var(--m-popover);
+    --popover-border: transparent;
+    --popover-shadow: var(--shadow-floating);
+
+    /* 交互语义 / Datepicker / Find-or-Create */
+    --menu-hover-bg: var(--hover-primary);
+    --menu-divider-color: transparent;
+    --menu-hover-text: var(--text-color);
+    --btn-disabled-text: oklch(from var(--m-text) l c h / 0.55);
+    --tooltip-text: var(--text-color);
+    --datepicker-day-hover-bg: var(--hover-primary);
+    --datepicker-day-hover-text: var(--text-color);
+    --datepicker-today-text: #A52F2F;
+    --datepicker-day-selected-bg: var(--color-primary);
+    --datepicker-day-selected-text: var(--on-accent);
+    --find-input-bg: oklch(from var(--m-text) l c h / 0.06);
+    --find-input-focus-bg: var(--page-color);
+    --find-input-focus-shadow: var(--shadow-soft);
+    --autocomplete-row-hover-bg: oklch(from var(--m-primary) l c h / 0.12);
+    --autocomplete-row-hover-text: var(--color-primary);
+    --autocomplete-results-bg: var(--page-color);
+    --ui-surface-bg: var(--page-color);
+    --ui-surface-text: var(--text-color);
+    --ui-surface-shadow: var(--popover-shadow);
+
+    /* Sync Indicator (border / sd) */
+    --sync-warn-border: var(--m-warn);
+    --sync-warn-shadow: 0 0 12px oklch(from var(--m-warn) l c h / 0.25);
+    --sync-warn-focus-shadow: 0 0 0 2px oklch(from var(--m-warn) l c h / 0.20), 0 4px 16px oklch(from var(--m-warn) l c h / 0.10);
+    --sync-synced-border: transparent;
+    --sync-synced-border-color: oklch(from var(--m-primary) l c h / 0.30);
+    --sync-synced-focus-shadow: 0 0 0 2px oklch(from var(--m-sidebar-star) l c h / 0.20), 0 4px 12px oklch(from var(--m-ink) l c h / 0.12);
+    --search-hit-bg: oklch(from var(--m-highlight-yellow) l c h / 0.40);
+    --autocomplete-match-bg: oklch(from var(--m-highlight-yellow) l c h / 0.30);
+    --confirmation-btn-hover-bg: var(--embed-hover-bg);
+    /* References 卡片：分割线始终 1px，仅颜色随主题 */
+    --reference-divider-color: transparent;
+    --reference-icon-hover-bg: oklch(from var(--m-primary) l c h / 0.12);
+
+    /* Typography accents / Blockquote / Warnings / Divider（标签仅用隐迹，无 pill 变量） */
+    --hr-color: var(--m-tag);
+    --strong-color: var(--heading-h1-color);
+    --blockquote-bar: var(--m-blockquote-bar);
+    --blockquote-text-color: var(--blockquote-text);
+    --blockquote-bar-color: var(--m-blockquote-bar);
+    --blockquote-bar-hover-color: var(--m-blockquote-bar-hover);
+    --code-warning-surface: var(--popover-bg);
+    --code-warning-code-bg: var(--code-bg);
+    --code-warning-text: var(--text-color);
+    --code-warning-btn-bg: var(--color-primary-light);
+    --code-warning-btn-hover-bg: var(--hover-primary-soft);
+    --danger-bg: oklch(from var(--m-highlight-red) l c h / 0.20);
+    --danger-border: oklch(from var(--m-highlight-red) l c h / 0.28);
+
+    /* Sidebar (co / sd) */
+    --sidebar-text-day: var(--heading-h2-color);
+    --sidebar-hover-bg: var(--hover-primary-soft);
+    --title-text-shadow: 0 1px 2px oklch(from var(--m-ink) l c h / 0.05);
+    --ink-solid: var(--m-ink);
+
+    /* Smiley Toggle（未完成=红系与夜间一致，完成=绿） */
+    --m-checkbox-unchecked: #C83C23;
+    /* 绯红 - 未勾选/未完成，日夜统一 */
+    --settings-accent-bg: var(--color-primary);
+
+    /* Highlights - 中国传统色 (co) */
+    --highlight-underline: var(--m-highlight-underline);
+    --highlight-underline-fade: oklch(from var(--m-highlight-underline) l c h / 0);
+    --highlight-text: inherit;
+    --highlight-yellow: var(--m-highlight-yellow);
+    --highlight-green: var(--m-highlight-green);
+    --highlight-blue: var(--m-highlight-blue);
+    --highlight-red: var(--m-highlight-red);
+    --highlight-purple: var(--m-highlight-purple);
+    --highlight-orange: var(--m-highlight-orange);
+    --sidebar-icon-color: var(--m-sidebar-icon);
+    --sidebar-icon-hover-color: var(--color-primary);
+    --sidebar-icon-hover-filter: none;
+    --sidebar-title-color-day: var(--m-sidebar-title-day);
+    --sidebar-star-color-day: var(--m-sidebar-star-day);
+
+    /* 布局参数（日夜共享；与 lesswrong/system 思路一致） */
+    --transition-normal: 0.25s ease;
+    --transition-fast: 0.18s ease;
+    --border-radius-sm: 6px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-pill: 20px;
+    --ui-surface-radius: var(--border-radius-lg);
+    --spacing-xs: 3px;
+    --spacing-sm: 5px;
+    --spacing-md: 6px;
+    --spacing-lg: 8px;
+    --spacing-xl: 10px;
+    --layout-padding-sm: var(--spacing-lg);
+    --layout-padding-md: 12px;
+    --layout-padding-lg: 16px;
+    --layout-padding-xl: 24px;
+    --layout-padding-article-v: 24px;
+    --layout-padding-article-h: 40px;
+    --layout-margin-block: 0.3rem;
+    --fs-app-base: 16px;
+    --block-spacing: 0;
+    /* 正文块间距：0 为最紧，无空隙；可改为如 0.05em 保留极细缝 */
+    --block-row-min-height: 1.82em;
+    /* 正文块行统一最小高度 */
+    --ref-block-row-min-height: 1.25em;
+    /* 引用区块行更紧凑 */
+    --block-content-line-height: var(--lh-content);
+    /* 正文块展示态与编辑态统一行高 */
+    --block-line-min-height: calc(1em * var(--block-content-line-height));
+    /* 单行最小高度，与行高一致 */
+    --lh-display: 1.3;
+    --lh-page-title: 1.1;
+    --lh-h1: 1.2;
+    --lh-h2: 1.3;
+    --lh-h3: 1.3;
+    --lh-quote: 1.5;
+    --lh-content: 1.5;
+    /* 正文行高，与 --lh-body 一致 */
+    --lh-body: 1.5;
+    --lh-tag: 1.4;
+    --lh-code: 1.7;
+    --lh-title: 1.2;
+    --fs-page-title: 2.1rem;
+    --title-block-line-height: calc(var(--fs-page-title) * var(--lh-page-title));
+    --fs-h1: 1.65rem;
+    --fs-h2: 1.45rem;
+    --fs-h3: 1.25rem;
+    --fs-body: 1rem;
+    --fs-quote: 1.05rem;
+    --fs-tag: 1.05rem;
+    --font-size: var(--fs-body);
+}
+
+/* Night Mode - 与日间同标准：黑/灰系（标题·正文·引用·H1-H3 有层次），彩色系（标签·双链·外链 色相环隔开），APCA 负极性 Lc 60–80，禁纯白 */
+/* 选择器精简（2026-09）：Roam.js 给 <html> 与 <body> 同时加 .rm-dark-theme，.rm-dark-theme .roam-app
+   已覆盖两种挂法；Roam 无嵌套 .roam-app，原 body.rm-dark-theme .roam-app .roam-app 永不匹配，已删 */
+html.rm-dark-theme,
+body.rm-dark-theme,
+.rm-dark-theme .roam-app {
+    --m-bg: #2B333E;
+    /* 玄青 - 主背景（固定） */
+    --m-surface: #2B333E;
+    /* 玄青（固定） */
+    --m-text: #F1F5F7;
+    /* 月影白 - 正文 */
+    --m-text-muted: #B7C6D8;
+    /* 蓝灰 */
+    --m-ink: #161823;
+    /* 漆黑 - 边框/阴影 */
+    --m-primary: #1685A9;
+    --solid-primary-bg: #126C8C;
+    /* 石青 - 主色 */
+    --m-secondary: #C83C23;
+    /* 绯红 - 分裂补色 */
+    --m-sidebar-title: #94B6AA;
+    /* 青碧 */
+    --m-sidebar-star: #94B6AA;
+    --m-checkbox-checked: #2ADD9C;
+    /* 碧绿 */
+    --m-code-selection: #065279;
+    /* 靛蓝 */
+    --m-on-accent: #E9F1F6;
+    /* 霜色 - 非纯白 */
+    --m-sidebar-icon: #D6ECF0;
+    /* 月白 */
+    --m-popover: #3D3B4F;
+    /* 玄色 - 弹层 */
+    --m-reference-strong: var(--m-sidebar-star);
+    --m-warn: #E85A5A;
+    /* 丹亮 - 警示（夜间可读） */
+    /* 灰/白系（层次：由亮到柔，对应日间由深到浅） */
+    --m-title-display: #D6B4C3;
+    /* 藕荷 - 页面标题（淡玫瑰系，与蓝H1/绿H2/金H3色相分离） */
+    --m-heading-h1: #99B9CA;
+    /* 天蓝 - H1（明亮，醒目） */
+    --m-heading-h2: #A0BEB0;
+    /* 碧色 - H2（玉绿，呼应石青主色） */
+    --m-heading-h3: #C5AF91;
+    /* 杏黄 - H3（暖琥珀，冷暖对比） */
+    --m-blockquote: #E9F1F6;
+    /* 霜色 - 引用块正文（高雅浅色） */
+    --m-blockquote-bar: #AFA8CA;
+    /* 雪青 - 引用块竖条（高雅显眼） */
+    --m-blockquote-bar-hover: #C0B7D8;
+    /* 丁香 - 引用块竖条 hover */
+    /* 彩色系（黄·蓝·红紫，与日间 标签/双链/外链 色相一一对应） */
+    /* --m-page-tag 日夜同值 #75878A（苍色），由日间块单一定义，夜间副本已删（见块末去重登记） */
+    --m-tag: #CBAA78;
+    /* 琥珀亮 - 标签（黄色系） */
+    --m-tag-hover: #DDC093;
+    /* 缃色 - 标签 hover */
+    /* 学术标签（Academic Tag）夜间 */
+    --tag-text-color: #d1d1d1;
+    --tag-border-color: #888;
+    --tag-hover-bg: rgba(255, 255, 255, 0.05);
+    /* --tag-font-weight 日夜同值 600，由日间块单一定义，夜间副本已删（见块末去重登记） */
+    /* Links 专用（不与 blockquote-bar / sidebar-star / 高亮 重复） */
+    --m-page-ref: #80C4B7;
+    /* 青绿亮 - 双链（teal，与主色/侧栏星标/原蓝区分） */
+    --m-page-ref-hover: #A2D8CB;
+    /* 青绿浅 - 双链 hover */
+    --m-link: #B6A6D8;
+    /* 紫亮 - 外链（violet，与引用条雪青/高亮区分） */
+    --m-link-hover: #CDC0E8;
+    /* 薰衣草 - 外链 hover */
+    /* 行内高亮（黄色系，缃色黄底 + 适度透明，保证夜间浅字仍可读） */
+    --m-highlight-underline: oklch(from #F2BE45 l c h / 0.42);
+    --m-highlight-yellow: oklch(from #F0C239 l c h / 0.24);
+    --m-highlight-green: oklch(from #EED8E5 l c h / 0.38);
+    --m-highlight-blue: oklch(from #FFCABE l c h / 0.36);
+    --m-highlight-red: oklch(from #F39BA2 l c h / 0.42);
+    --m-highlight-purple: oklch(from #DEBDE0 l c h / 0.40);
+    --m-highlight-orange: oklch(from #F7A1AA l c h / 0.40);
+
+    /* 防御性显式重定义（刻意保留，勿当重复删）：下列 9 条表达式虽与日间逐字相同，
+       但历史上真实发生过「夜间继承失败→正文黑字/标题回落白色」的 bug（commit 1721fa5），保留作保险 */
+    --text-color: var(--m-text);
+    --light-text-color: var(--m-text-muted);
+    --page-color: var(--m-surface);
+    /* 标题/引用/强调等派生色变量同样显式重定义，防止夜间标题回落为正文白色 */
+    --title-display-color: var(--m-title-display);
+    --heading-h1-color: var(--m-heading-h1);
+    --heading-h2-color: var(--m-heading-h2);
+    --heading-h3-color: var(--m-heading-h3);
+    --strong-color: var(--heading-h1-color);
+    --blockquote-text: var(--m-blockquote);
+
+    --block-highlight-bg: oklch(from var(--m-primary) l c h / 0.20);
+    --color-subtle-border: oklch(from var(--m-text) l c h / 0.08);
+    --code-bg: oklch(from var(--m-text) l c h / 0.03);
+    --inline-code-bg: oklch(from var(--m-page-ref) l c h / 0.12);
+    --reference-item-bg: oklch(from var(--m-text) l c h / 0.04);
+    --reference-item-hover-bg: oklch(from var(--m-text) l c h / 0.08);
+    --kanban-column-bg: oklch(from var(--m-text) l c h / 0.02);
+    --kanban-card-bg: oklch(from var(--m-primary) l c h / 0.04);
+    --kanban-card-hover-bg: oklch(from var(--m-primary) l c h / 0.07);
+    --popover-shadow: 0 4px 24px oklch(from var(--m-ink) l c h / 0.35);
+    --shadow-soft: 0 8px 24px oklch(from var(--m-ink) l c h / 0.32);
+    --shadow-floating: 0 10px 30px oklch(from var(--m-ink) l c h / 0.38);
+    --focus-ring: 0 0 0 3px oklch(from var(--m-primary) l c h / 0.35);
+    --selection-text: var(--m-on-accent);
+    --scrollbar-track: oklch(from var(--m-text) l c h / 0.05);
+    --scrollbar-thumb: oklch(from var(--m-primary) l c h / 0.40);
+    --scrollbar-thumb-hover: oklch(from var(--m-primary) l c h / 0.55);
+    --menu-hover-bg: var(--hover-primary-strong);
+    --menu-divider-color: var(--color-subtle-border);
+    --menu-hover-text: var(--on-accent);
+    --sidebar-hover-bg: oklch(from var(--m-primary) l c h / 0.22);
+    --datepicker-day-hover-bg: oklch(from var(--m-text) l c h / 0.10);
+    --datepicker-day-hover-text: var(--on-accent);
+    --datepicker-today-text: #F3A8AA;
+    --find-input-bg: oklch(from var(--m-text) l c h / 0.05);
+    --find-input-focus-bg: var(--bg-color);
+    --find-input-focus-shadow: 0 0 0 2px oklch(from var(--m-primary) l c h / 0.30);
+    --autocomplete-row-hover-bg: oklch(from var(--m-primary) l c h / 0.15);
+    --autocomplete-row-hover-text: var(--text-color);
+    --search-hit-bg: oklch(from var(--m-highlight-yellow) l c h / 0.25);
+    --autocomplete-match-bg: oklch(from var(--m-highlight-yellow) l c h / 0.20);
+    --confirmation-btn-hover-bg: var(--reference-item-hover-bg);
+    --reference-icon-hover-bg: oklch(from var(--m-primary) l c h / 0.18);
+    --code-warning-code-bg: oklch(from var(--m-ink) l c h / 0.55);
+    --code-warning-text: var(--on-accent);
+    --code-warning-btn-bg: oklch(from var(--m-primary) l c h / 0.20);
+    --code-warning-btn-hover-bg: oklch(from var(--m-primary) l c h / 0.28);
+    --danger-bg: oklch(from var(--m-highlight-red) l c h / 0.40);
+    --danger-border: oklch(from var(--m-text) l c h / 0.10);
+
+    /* 去重登记（2026-09 全量优化）：以下 28 个变量日间块已有逐字相同的定义，夜间副本已删。
+       原理：CSS 变量表达式在使用处按当时的 --m-* 值解析，本块已把 --m-* 换成暗色，
+       同一表达式自动得出暗色结果，夜间重复定义纯属冗余。清单：--m-page-tag, --tag-font-weight,
+       --inline-code-color, --embed-bg, --embed-hover-bg, --selection-bg, --btn-disabled-text,
+       --autocomplete-results-bg, --sync-warn-border, --sync-warn-shadow, --sync-warn-focus-shadow,
+       --reference-divider-color, --blockquote-bar, --blockquote-text-color, --blockquote-bar-color,
+       --blockquote-bar-hover-color, --highlight-underline, --highlight-underline-fade, --highlight-text,
+       --highlight-yellow, --highlight-green, --highlight-blue, --highlight-red, --highlight-purple,
+       --highlight-orange, --code-warning-surface, --ink-solid, --hr-color */
+}
+
+/* ------------------------------------------------------------------
+ * 未使用变量登记（疑似死代码，待验证 —— 本文件内无 var() 引用，一律保留，不删）
+ * 这些变量可能被 blueprint.css / site.css / system.css 引用（版式、行高、阴影、圆角归它们管），
+ * 确认无引用前请勿删除：
+ * ① 排版/布局度量（31 个）：--transition-normal, --transition-fast, --border-radius-sm, --border-radius-md,
+ *    --border-radius-pill, --ui-surface-radius, --spacing-xs, --spacing-sm, --spacing-md, --spacing-xl,
+ *    --layout-padding-sm, --layout-padding-md, --layout-padding-lg, --layout-padding-xl,
+ *    --layout-padding-article-v, --layout-padding-article-h, --layout-margin-block, --block-spacing,
+ *    --block-row-min-height, --ref-block-row-min-height, --block-line-min-height, --lh-display, --lh-body,
+ *    --lh-h1, --lh-h2, --lh-h3, --lh-quote, --lh-tag, --lh-code, --lh-title, --title-block-line-height
+ *    （另：Diagram 区的 --block-text-align / --block-unset-max-width 由 Roam Diagram JS 读取，见第 10 章）
+ * ② 色/装饰（31 个）：--code-selection-color, --color-primary-highlight, --danger-border,
+ *    --datepicker-day-selected-bg, --find-input-focus-shadow, --focus-ring, --highlight-underline,
+ *    --highlight-underline-fade, --highlight-green, --highlight-blue, --highlight-orange,
+ *    --highlight-purple, --hover-secondary,
+ *    --hr-color, --ink-solid, --m-checkbox-unchecked, --m-tag-hover, --page-tag-color, --popover-border,
+ *    --reference-divider-color, --selection-bg, --selection-text, --settings-accent-bg,
+ *    --sidebar-icon-hover-filter, --tag-border-color, --tag-font-weight, --tag-text-color,
+ *    --title-text-shadow, --ui-surface-shadow, --blockquote-bar, --code-warning-surface
+ *    （注：--highlight-yellow 已于 2026-09 起被第 12 章 .rm-highlight 引用，移出本清单；
+ *      --highlight-underline / --highlight-underline-fade 随渐层写法移除而暂未引用，故加入本清单，仍一律保留）
+ * ③ Sync 指示器（6 个）：--sync-synced-border, --sync-synced-border-color, --sync-synced-focus-shadow,
+ *    --sync-warn-border, --sync-warn-shadow, --sync-warn-focus-shadow
+ * ------------------------------------------------------------------ */
+
+/* Visual system checklist:
+ * 色值来自 colors.masantu.com / 0xu.cn 中国传统色；
+ * 日间 Lc ≥75，夜间 Lc 60–80，正文非 #FFFFFF；
+ * 选择器仅用 index.html DOM；未改 font-family/font-size；
+ * 滚动条/::selection 用变量；变量带 Safe Fallback。
+ * 权重：主题基础 CSS 权重较高时，可用 .roam-app 提高选择器特异性以替代部分 !important，便于后续微调。 */
+
+/* ========================================================= */
+/* 2. Global Overrides (Fix Inline Styles)                   */
+/* 已比对 system.css：无相同选择器（本块为 roam 主题覆盖内联/Blueprint），全部保留 */
+/* 本章 !important 根因（按组）：① 压 Roam 内联 style（含 [style*=""] 命中的元素）；
+/* ② 对抗 Blueprint .bp3-dark 主题类自带样式；③ 弹层/对话框挂在 body 下、脱离 .roam-app 上下文，需权重兜底 */
+/* ========================================================= */
+
+body .rm-menu-item[style*="background-color"],
+body .rm-menu-item[style*="background"] {
+    background-color: var(--color-primary-light) !important;
+    color: var(--text-color) !important;
+}
+
+body .rm-search-list-item span[style*="background-color: yellow"],
+body .rm-search-list-item span[style*="background-color:yellow"] {
+    background-color: var(--search-hit-bg) !important;
+    color: var(--text-color) !important;
+}
+
+:is(html, body):not(.rm-dark-theme) {
+    background: var(--m-bg) !important;
+}
+
+body:not(.rm-dark-theme) .roam-app {
+    background: var(--bg-color) !important;
+}
+
+/* .bp3-dark 是 Blueprint 暗色主题类：部分弹层日间也会挂它，以下规则防其暗色样式在日间残留 */
+body:not(.rm-dark-theme) .bp3-dark,
+body:not(.rm-dark-theme) .bp3-dark .bp3-menu,
+body:not(.rm-dark-theme) .bp3-dark .bp3-popover-content {
+    background: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+body:not(.rm-dark-theme) .bp3-dark .bp3-menu-item,
+body:not(.rm-dark-theme) .bp3-dark .bp3-button {
+    color: var(--text-color) !important;
+}
+
+body:not(.rm-dark-theme) .bp3-dark .bp3-button:not([class*="bp3-intent-"]) {
+    background: transparent !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 日间：全应用内无 intent 的默认按钮统一用主题色（不依赖 .bp3-dark） */
+body:not(.rm-dark-theme) .roam-app .bp3-button:not([class*="bp3-intent-"]) {
+    background: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+body:not(.rm-dark-theme) .roam-app .bp3-button.bp3-minimal:not([class*="bp3-intent-"]) {
+    background: transparent !important;
+}
+
+body:not(.rm-dark-theme) .roam-app .bp3-button:not([class*="bp3-intent-"]):hover {
+    background: var(--sidebar-hover-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 日间：弹层/对话框等上下文中的无 intent 按钮也匹配主题（兜底） */
+body:not(.rm-dark-theme) .bp3-overlay .bp3-button:not([class*="bp3-intent-"]),
+body:not(.rm-dark-theme) .bp3-popover .bp3-button:not([class*="bp3-intent-"]),
+body:not(.rm-dark-theme) .bp3-dialog .bp3-button:not([class*="bp3-intent-"]) {
+    background: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+body:not(.rm-dark-theme) .bp3-overlay .bp3-button.bp3-minimal:not([class*="bp3-intent-"]),
+body:not(.rm-dark-theme) .bp3-popover .bp3-button.bp3-minimal:not([class*="bp3-intent-"]),
+body:not(.rm-dark-theme) .bp3-dialog .bp3-button.bp3-minimal:not([class*="bp3-intent-"]) {
+    background: transparent !important;
+}
+
+body:not(.rm-dark-theme) .bp3-overlay .bp3-button:not([class*="bp3-intent-"]):hover,
+body:not(.rm-dark-theme) .bp3-popover .bp3-button:not([class*="bp3-intent-"]):hover,
+body:not(.rm-dark-theme) .bp3-dialog .bp3-button:not([class*="bp3-intent-"]):hover {
+    background: var(--sidebar-hover-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+body:not(.rm-dark-theme) .bp3-dark .bp3-menu-item:hover,
+body:not(.rm-dark-theme) .bp3-dark .bp3-button:hover,
+body:not(.rm-dark-theme) .bp3-dark .bp3-button:not([class*="bp3-intent-"]):hover {
+    background: var(--sidebar-hover-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 日间：所有 .bp3-input 与页面背景同色 */
+body:not(.rm-dark-theme) .bp3-input,
+body:not(.rm-dark-theme) .bp3-dark .bp3-input {
+    background: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 夜间：所有 .bp3-input 与页面背景同色（与日间对等） */
+.rm-dark-theme .bp3-input,
+.rm-dark-theme .bp3-dark .bp3-input {
+    background: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 夜间：.bp3-dark 弹层/菜单/对话框等与主题变量统一（覆盖 site.css 的 --dark-bg/#f5f8fa 等） */
+body.rm-dark-theme .bp3-dark,
+body.rm-dark-theme .bp3-dark .bp3-menu,
+body.rm-dark-theme .bp3-dark .bp3-popover-content,
+body.rm-dark-theme :is(.bp3-popover .bp3-popover-content, .bp3-popover2 .bp3-popover2-content),
+body.rm-dark-theme .bp3-dialog,
+body.rm-dark-theme .bp3-context-menu,
+body.rm-dark-theme .bp3-toast,
+body.rm-dark-theme .bp3-card {
+    background: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .bp3-dark .bp3-menu-item,
+body.rm-dark-theme .bp3-dark .bp3-button {
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .bp3-dark .bp3-button:not([class*="bp3-intent-"]) {
+    background: transparent !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .bp3-dark .bp3-menu-item:hover,
+body.rm-dark-theme .bp3-dark .bp3-button:hover,
+body.rm-dark-theme .bp3-dark .bp3-button:not([class*="bp3-intent-"]):hover {
+    background: var(--sidebar-hover-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .bp3-dark .bp3-input {
+    background: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 已删 3 条夜间按钮规则（base/minimal/hover）：与 Dark Mode (Merged Overrides) 章的同名规则
+   选择器相同、声明集合逐字相同（仅书写顺序不同），唯一出处归该章（2026-09 去重） */
+
+/* 夜间：弹层/对话框等上下文中的无 intent 按钮也匹配主题（兜底） */
+body.rm-dark-theme .bp3-overlay .bp3-button:not([class*="bp3-intent-"]),
+body.rm-dark-theme .bp3-popover .bp3-button:not([class*="bp3-intent-"]),
+body.rm-dark-theme .bp3-dialog .bp3-button:not([class*="bp3-intent-"]) {
+    background: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .bp3-overlay .bp3-button.bp3-minimal:not([class*="bp3-intent-"]),
+body.rm-dark-theme .bp3-popover .bp3-button.bp3-minimal:not([class*="bp3-intent-"]),
+body.rm-dark-theme .bp3-dialog .bp3-button.bp3-minimal:not([class*="bp3-intent-"]) {
+    background: transparent !important;
+}
+
+body.rm-dark-theme .bp3-overlay .bp3-button:not([class*="bp3-intent-"]):hover,
+body.rm-dark-theme .bp3-popover .bp3-button:not([class*="bp3-intent-"]):hover,
+body.rm-dark-theme .bp3-dialog .bp3-button:not([class*="bp3-intent-"]):hover {
+    background: var(--sidebar-hover-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 夜间模式：给正文/控件容器设基础文字色，正文文字经继承取色；
+   不用 * 强压后代——标题/双链/标签/外链/引用块等语义元素各自带色，须保留语义色相 */
+body.rm-dark-theme .roam-app .roam-article,
+body.rm-dark-theme .roam-app .roam-sidebar-container,
+body.rm-dark-theme .roam-app .roam-sidebar-container *,
+body.rm-dark-theme .roam-app .bp3-menu-item,
+body.rm-dark-theme .roam-app .bp3-popover-content,
+body.rm-dark-theme .roam-app .bp3-dialog,
+body.rm-dark-theme .roam-app .bp3-context-menu,
+body.rm-dark-theme .roam-app .bp3-toast,
+body.rm-dark-theme .roam-app .bp3-card,
+body.rm-dark-theme .roam-app .bp3-input,
+body.rm-dark-theme .roam-app .bp3-text-area {
+    color: var(--text-color) !important;
+}
+
+/* 夜间表格：Blueprint html-table 默认浅底深字，深色模式下须强制反转 */
+body.rm-dark-theme .roam-app .bp3-running-text table th,
+body.rm-dark-theme .bp3-running-text table th,
+body.rm-dark-theme .roam-app table.bp3-html-table th,
+body.rm-dark-theme table.bp3-html-table th,
+body.rm-dark-theme .roam-app .bp3-running-text table td,
+body.rm-dark-theme .bp3-running-text table td,
+body.rm-dark-theme .roam-app table.bp3-html-table td,
+body.rm-dark-theme table.bp3-html-table td {
+    color: var(--text-color) !important;
+    background: var(--page-color) !important;
+}
+
+/* 夜间占位符（placeholder）统一浅灰 */
+body.rm-dark-theme .roam-app .roam-article ::placeholder,
+body.rm-dark-theme .roam-app .bp3-input::placeholder,
+body.rm-dark-theme .roam-app .bp3-text-area::placeholder {
+    color: var(--light-text-color) !important;
+}
+
+/* 已删 2 条夜间双链规则（base/hover）：与 Dark Mode (Merged Overrides) 章的同名规则逐字重复，
+   唯一出处归该章（2026-09 去重） */
+
+/* ========================================================= */
+/* 3. Base Layout                                            */
+/* 已比对 system.css：版式见 system，此处仅保留配色/字体 */
+/* ========================================================= */
+
+/* 正文区容器：底色 + 应用基础字号（--fs-app-base: 16px；正文块字号另由 --fs-body 规则控制） */
+.roam-app .roam-article>div {
+    background: var(--page-color);
+    font-size: var(--fs-app-base);
+}
+
+/* 仅标题块自身内容区透明，不作用到其子块（避免回车后新块被当成标题样式）；[style*="background"] 需 !important 覆盖内联 */
+body:not(.rm-dark-theme) .roam-app .roam-block-container:is(.rm-level1, .rm-level2, .rm-level3, .rm-heading-level-1, .rm-heading-level-2, .rm-heading-level-3)>.rm-block-main,
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-level1>.rm-block-main :is(.rm-block-main, .rm-block__self, .rm-block__input, .rm-block-text),
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-heading-level-1>.rm-block-main :is(.rm-block-main, .rm-block__self, .rm-block__input, .rm-block-text),
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-level2>.rm-block-main :is(.rm-block-main, .rm-block__input, .rm-block-text),
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-heading-level-2>.rm-block-main :is(.rm-block-main, .rm-block__self, .rm-block__input, .rm-block-text),
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-level3>.rm-block-main :is(.rm-block-main, .rm-block__input, .rm-block-text),
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-heading-level-3>.rm-block-main :is(.rm-block-main, .rm-block__self, .rm-block__input, .rm-block-text),
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-heading-level-1>.rm-block-main [style*="background"],
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-heading-level-2>.rm-block-main [style*="background"],
+body:not(.rm-dark-theme) .roam-app .roam-block-container.rm-heading-level-3>.rm-block-main [style*="background"] {
+    background: transparent !important;
+}
+
+/* ========================================================= */
+/* 4. Typography                                             */
+/* 已比对 system.css：无相同规则块（system 仅 .roam-body .roam-app h1 颜色、.rm-level* 字号），全部保留 */
+/* 例外登记：本章原有「着重号」规则（font-weight / text-emphasis）已于 2026-10-01 按用户要求撤回，
+   加粗恢复 Roam 原生表现，本白名单例外同时注销 */
+/* ========================================================= */
+
+/* 应用根字体：第七种 --ui-font 仅作 .roam-app 根；六种格式用下方规则，其余 UI 用 :not 排除正文区后单独设 */
+.roam-app {
+    font-family: var(--ui-font);
+}
+
+/* 非正文区 UI 使用 --ui-font（对齐 system.css 的 div/textarea 全局字体，仅设 font-family 保留 line-height 等） */
+.roam-app .roam-sidebar-container,
+.roam-app .roam-sidebar-container *,
+.roam-app .rm-topbar,
+.roam-app .rm-topbar *,
+.roam-app .bp3-menu,
+.roam-app .bp3-menu-item,
+.roam-app .bp3-popover-content,
+.roam-app .bp3-popover-content *,
+.roam-app .bp3-dialog,
+.roam-app .bp3-dialog *,
+.roam-app .bp3-button,
+.roam-app .bp3-input,
+.roam-app .bp3-input-group .bp3-input,
+.roam-app .rm-command-palette,
+.roam-app .rm-command-palette *,
+.roam-app .rm-find-or-create,
+.roam-app .rm-find-or-create * {
+    font-family: var(--ui-font);
+}
+
+.roam-app .bp3-text-overflow-ellipsis,
+body .bp3-text-overflow-ellipsis {
+    font-family: var(--ui-font) !important;
+}
+
+/* 标题字体：仅 h1–h6 与页面标题编辑区，不包含 .rm-level* 以免子块继承 */
+.roam-app :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--text-color);
+    font-family: var(--heading-font);
+}
+
+/* 排除 .rm-topbar / .rm-topbar-zen；仅正文区 div/textarea 用 body-font，其余继承 .roam-app 的 --ui-font */
+.roam-app .roam-article div,
+.roam-app .roam-block-container,
+.roam-app .rm-block,
+.roam-app .roam-article textarea,
+.roam-app .rm-block__input textarea {
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: var(--font-size);
+}
+
+.roam-app div:not(.rm-topbar):not(.rm-topbar-zen) {
+    color: var(--text-color);
+    font-size: var(--font-size);
+}
+
+.roam-app textarea {
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: var(--font-size);
+}
+
+/* 正文：展示态与编辑态统一行高（同一变量，改一处即同步） */
+.roam-app .roam-article,
+.roam-app .roam-article .rm-block-text,
+.roam-app .roam-article .rm-block__input,
+.roam-app .rm-block-text,
+.roam-app .roam-block {
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: var(--fs-body);
+}
+
+/* 普通正文块：展示态 .rm-block__input--view 与编辑态 textarea 统一字号/行高 */
+.roam-app .roam-article .roam-block-container:not(.rm-level1):not(.rm-level2):not(.rm-level3):not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3) .rm-block-main>.rm-block__input.rm-block__input--view,
+.roam-app .roam-article .roam-block-container:not(.rm-level1):not(.rm-level2):not(.rm-level3):not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3) .rm-block-main>.rm-block__input textarea,
+.roam-app .roam-article .roam-block-container:not(.rm-level1):not(.rm-level2):not(.rm-level3):not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3) .rm-block-main .rm-autocomplete__wrapper textarea,
+.rm-ref-page-view .roam-block-container:not(.rm-level1):not(.rm-level2):not(.rm-level3):not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3) .rm-block-main>.rm-block__input.rm-block__input--view,
+.rm-ref-page-view .roam-block-container:not(.rm-level1):not(.rm-level2):not(.rm-level3):not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3) .rm-block-main>.rm-block__input textarea,
+.rm-ref-page-view .roam-block-container:not(.rm-level1):not(.rm-level2):not(.rm-level3):not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3) .rm-block-main .rm-autocomplete__wrapper textarea {
+    font-size: var(--fs-body) !important;
+}
+
+.roam-app .roam-article strong,
+.roam-app .roam-article b,
+.roam-app strong,
+.roam-app b {
+    color: var(--strong-color);
+    font-family: var(--body-font);
+}
+
+/* 加粗（2026-10-01 按用户要求撤回着重号方案）：**…** 恢复 Roam 原生粗体，本文件不再干涉字重。
+   已删除的旧规则（2026-09-29 版，留档备查）：用 font-weight: normal !important 抹掉粗体，
+   再以 text-emphasis: "●" / text-emphasis-position: under right 在字下加点，并为此铺了 7 层
+   选择器兜底（.roam-article / .roam-block-container / .rm-block-text / .rm-block__input /
+   .ProseMirror / .rm-bold / [style*="font-weight:bold"]）。
+   加粗颜色仍由上方 strong / b 规则的 --strong-color 控制；若实测加粗文字仍呈正文色，
+   说明本版 Roam 用 .rm-bold 或内联 style 的 span 渲染加粗，届时再按需扩选择器，勿整体压制字重。 */
+
+.roam-app :is(.rm-title-display-container .rm-title-display, .roam-article .rm-title-display, h1.rm-title-display, .rm-title-display) {
+    color: var(--title-display-color);
+    font-family: var(--title-font);
+    font-size: var(--fs-page-title);
+}
+
+/* 编辑模式标题与展示模式保持一致（字号、行高统一） */
+.roam-app :is(.rm-title-display-container .rm-title-editing-display, .roam-article .rm-title-editing-display, .rm-title-editing-display),
+.roam-app .rm-title-editing-display textarea {
+    color: var(--title-display-color);
+    font-family: var(--title-font);
+    font-size: var(--fs-page-title);
+}
+
+.roam-app :is(.roam-article .rm-title-display em, .roam-article .rm-title-display i, .rm-title-display em, .rm-title-display i) {
+    font-family: var(--title-italic-font);
+}
+
+/* 仅标题块自身内容区，不作用到 .rm-block-children 内子块（回车后新块保持正文） */
+.roam-app :is(h1:not(.rm-title-display), .roam-block-container.rm-level1 > .rm-block-main, .roam-block-container.rm-level1 > .rm-block-main .rm-block-text, .roam-block-container.rm-heading-level-1 > .rm-block__self .rm-block__input, .roam-block-container.rm-heading-level-1 > .rm-block-main .rm-block__input, .roam-block-container.rm-heading-level-1 > .rm-block-main .rm-block-text) {
+    color: var(--heading-h1-color) !important;
+    font-family: var(--heading-font);
+    font-size: var(--fs-h1);
+}
+
+.roam-app .roam-article .roam-block-container.rm-level1 {
+    font-size: var(--fs-h1);
+    border-color: var(--color-subtle-border);
+}
+
+/* H2：Roam 内建选择器权重较高，保留 !important 保证主题生效 */
+.roam-app :is(h2, .roam-block-container.rm-level2 > .rm-block-main, .roam-block-container.rm-level2 > .rm-block-main .rm-block-text, .roam-block-container.rm-heading-level-2 > .rm-block__self .rm-block__input, .roam-block-container.rm-heading-level-2 > .rm-block-main .rm-block__input, .roam-block-container.rm-heading-level-2 > .rm-block-main .rm-block-text) {
+    color: var(--heading-h2-color) !important;
+    font-family: var(--heading-font) !important;
+    font-size: var(--fs-h2) !important;
+}
+
+.roam-app .roam-article .roam-block-container.rm-level2 {
+    font-size: var(--fs-h2);
+}
+
+.roam-app :is(h3, .roam-block-container.rm-level3 > .rm-block-main, .roam-block-container.rm-level3 > .rm-block-main .rm-block-text, .roam-block-container.rm-heading-level-3 > .rm-block__self .rm-block__input, .roam-block-container.rm-heading-level-3 > .rm-block-main .rm-block__input, .roam-block-container.rm-heading-level-3 > .rm-block-main .rm-block-text) {
+    color: var(--heading-h3-color) !important;
+    font-family: var(--heading-font);
+    font-size: var(--fs-h3);
+}
+
+.roam-app .roam-article .roam-block-container.rm-level3 {
+    font-size: var(--fs-h3);
+}
+
+/* 已删死规则 .roam-app a { color: var(--color-secondary) }：任何链接都有更高权重规则接管——
+   非 alias 链接受下条日间规则与 Dark Mode 章夜间规则接管，双链/外链 alias 受 Tags 章与 Dark Mode 章
+   !important 规则接管，本行从未生效（2026-09 层叠分析证实） */
+
+/* 日间：外链/外部 alias 用语义紫 --m-link（日间唯一出处；夜间出处见 Dark Mode 章） */
+body:not(.rm-dark-theme) .roam-app a:not(.rm-alias--page):not(.rm-alias--block),
+body:not(.rm-dark-theme) .roam-app .rm-alias--external {
+    color: var(--m-link);
+}
+
+body:not(.rm-dark-theme) .roam-app a:not(.rm-alias--page):not(.rm-alias--block):hover,
+body:not(.rm-dark-theme) .roam-app .rm-alias--external:hover {
+    color: var(--m-link-hover, var(--m-link)) !important;
+}
+
+/* 已删 2 条夜间外链规则（base/hover）：Dark Mode 章已有同名规则且带 !important
+   （此处 base 无 !important 本就被压制、hover 逐字重复），唯一出处归该章（2026-09 去重） */
+
+/* ========================================================= */
+/* 5. Code Blocks                                            */
+/* 已比对 system.css：无相同规则块（本块用主题变量/字体，system 为硬编码），全部保留 */
+/* ========================================================= */
+
+.roam-app .rm-code-block .cm-editor,
+.roam-app .rm-code-block .cm-content,
+.roam-app .rm-code-block .cm-line,
+.roam-app .rm-code-block .cm-gutters {
+    background: transparent;
+    color: var(--text-color);
+    font-family: var(--code-font) !important;
+    font-size: 0.875rem;
+}
+
+/* 当前行行号：压过 CodeMirror 默认，背景与正文一致，行号用主题色+代码字体 */
+.roam-app .cm-focused .cm-activeLineGutter {
+    background-color: transparent !important;
+    color: var(--color-primary) !important;
+    font-family: var(--code-font) !important;
+}
+
+.roam-app .roam-article .rm-code-block,
+.roam-app .roam-article .rm-inline-code,
+.roam-app .rm-code-block,
+.roam-app .rm-code-block code,
+.roam-app code,
+.roam-app kbd,
+.roam-app pre {
+    font-family: var(--code-font) !important;
+    font-size: 0.875rem;
+}
+
+.roam-app .rm-code-block {
+    background: var(--code-bg);
+}
+
+.roam-app .rm-inline-code,
+.roam-app code {
+    background: var(--inline-code-bg) !important;
+    color: var(--inline-code-color) !important;
+}
+
+/* 疑似死代码，待验证：.cm-comment/.cm-variable-2/.cm-attribute 是 CodeMirror 5 时代的 token 类名，
+   现代 Roam 代码块用 CodeMirror 6（.cm-editor + .cmt-* 高亮类）。确认无 CM5 遗留视图前保留 */
+.roam-app .cm-comment,
+.roam-app .cm-variable-2,
+.roam-app .cm-attribute {
+    font-family: var(--code-font);
+}
+
+/* 夜间模式：代码块语法高亮，提升可读性 */
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-comment {
+    color: #9ca3af !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-atom,
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-number {
+    color: #c4b5fd !important;
+}
+
+/* 疑似死代码，待验证：以下 4 条为「同一元素同时挂 cmt-comment 与另一语言类」的复合选择器；
+   CM6 classHighlighter 通常一个 token 只挂一个类，需在真实代码块中确认（一律保留） */
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-comment.cmt-attribute {
+    color: #86efac !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-comment.cmt-def {
+    color: #fcd34d !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-comment.cmt-tag {
+    color: #f9a8d4 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-comment.cmt-type {
+    color: #67e8f9 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block .cmt-labelName {
+    color: #a5b4fc !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block .cmt-className {
+    color: #22d3ee !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-propertyName,
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-attribute {
+    color: #86efac !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-keyword {
+    color: #f472b6 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-builtin {
+    color: #67e8f9 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-string,
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-string2 {
+    color: #fde047 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-variableName {
+    color: #f8fafc !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-variable-2 {
+    color: #a5f3fc !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-variable-3,
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-typeName {
+    color: #67e8f9 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-def {
+    color: #fdba74 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-bracket {
+    color: #f8fafc !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-tag {
+    color: #f472b6 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-header,
+body.rm-dark-theme .roam-app .rm-code-block span.cmt-link {
+    color: #c4b5fd !important;
+}
+
+/* ========================================================= */
+/* 6. Embed & Query                                          */
+/* 已比对 system.css：无相同规则块（本块用主题变量），全部保留 */
+/* ========================================================= */
+
+.roam-app .rm-embed-container {
+    background: var(--embed-bg);
+}
+
+.roam-app .rm-embed-container:hover {
+    background: var(--embed-hover-bg);
+}
+
+.roam-app .rm-query .rm-query-title {
+    background-color: transparent;
+    border-color: var(--color-subtle-border);
+    color: var(--light-text-color);
+    font-size: 0.8rem;
+}
+
+.roam-app .rm-reference-main,
+.roam-app .rm-reference-item {
+    font-size: 0.95rem;
+}
+
+.roam-app .rm-reference-item {
+    background-color: var(--reference-item-bg);
+}
+
+.roam-app .rm-reference-item:hover {
+    background-color: var(--reference-item-hover-bg);
+}
+
+.roam-app .rm-unlinked-reference-container strong {
+    color: var(--reference-title-color);
+}
+
+/* ========================================================= */
+/* 7. 左侧边栏（版式来自 system.css，定位见文末）            */
+/* 已比对 system.css：与 system 相同版式已删，仅保留 left:0 / bp3-overlay / popover / 配色 */
+/* ========================================================= */
+
+/* ---------- 左侧边栏：版式见 system.css，此处仅保留配色与字体 ---------- */
+.roam-app .roam-sidebar-container {
+    background: var(--bg-color) !important;
+}
+
+/* rm-db-title 区域版式照搬 system.css，配色与字体保留 roam 设置 */
+
+.roam-app .roam-sidebar-container .rm-db-title-container .rm-db-title {
+    color: var(--sidebar-title-color);
+    font-family: var(--sidebar-title-font);
+    font-size: 1.75rem;
+}
+
+body:not(.rm-dark-theme) .roam-app .roam-sidebar-container .rm-db-title-container .rm-db-title {
+    color: var(--sidebar-title-color-day);
+}
+
+.roam-app .starred-pages-wrapper>.flex-h-box.title>span {
+    color: var(--sidebar-star-color);
+    font-size: 1.05rem;
+}
+
+body:not(.rm-dark-theme) .roam-app .starred-pages-wrapper>.flex-h-box.title>span {
+    color: var(--sidebar-star-color-day) !important;
+}
+
+.roam-app .roam-sidebar-content .top-row {
+    background: transparent;
+    color: var(--text-color);
+}
+
+.roam-app .roam-sidebar-content .top-row:hover {
+    background: var(--sidebar-hover-bg);
+    color: var(--text-color);
+}
+
+.roam-app .roam-sidebar-content .log-button {
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1.05rem;
+}
+
+.roam-app .roam-sidebar-content .log-button:hover {
+    background: var(--sidebar-hover-bg);
+    color: var(--text-color);
+}
+
+.roam-app .roam-sidebar-content .starred-pages .page {
+    background: transparent;
+    color: var(--text-color);
+}
+
+.roam-app .roam-sidebar-content .starred-pages .page:hover {
+    background: var(--sidebar-hover-bg);
+    color: var(--text-color);
+}
+
+.roam-app .roam-sidebar-content>div>div {
+    color: var(--text-color);
+    font-size: 1.05rem;
+}
+
+/* 侧栏文字色权重地图（2026-09 补注）：
+   ① 上方 .top-row/.log-button/.page 为无模式基础层（--text-color），夜间靠它生效；
+   ② 本组日间分支带 body:not(.rm-dark-theme) + !important，权重最高，日间由本组决定；
+   ③ 夜间另有下方 !important 兜底组与 body.rm-dark-theme :hover 组管理悬停色——三层各管一段，勿删任一层 */
+body:not(.rm-dark-theme) .roam-app .roam-sidebar-content .log-button,
+body:not(.rm-dark-theme) .roam-app .roam-sidebar-content .top-row,
+body:not(.rm-dark-theme) .roam-app .roam-sidebar-content .starred-pages .page {
+    background: transparent !important;
+    color: var(--sidebar-text-day) !important;
+}
+
+body:not(.rm-dark-theme) .roam-app .roam-sidebar-content .log-button:hover,
+body:not(.rm-dark-theme) .roam-app .roam-sidebar-content .top-row:hover,
+body:not(.rm-dark-theme) .roam-app .roam-sidebar-content .starred-pages .page:hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--sidebar-text-day) !important;
+}
+
+body:not(.rm-dark-theme) .roam-app .roam-sidebar-content>div>div {
+    color: var(--sidebar-text-day) !important;
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown {
+    font-family: var(--body-font);
+    font-size: var(--font-size);
+    color: var(--text-color);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .menu-title {
+    color: var(--light-text-color);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .menu-item {
+    color: var(--text-color);
+    font-size: inherit;
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .menu-item:hover {
+    color: var(--menu-hover-text);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .setting,
+.roam-app .bp3-menu.rm-graph-dropdown .bp3-menu-item.setting {
+    background-color: transparent;
+    color: var(--text-color);
+    font-size: var(--font-size);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .setting {
+    border-color: var(--menu-divider-color);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .setting a {
+    color: var(--text-color);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .setting:hover {
+    background-color: var(--menu-hover-bg);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .setting:hover a {
+    color: var(--menu-hover-text);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .bp3-menu-item .icon.settings {
+    color: var(--light-text-color);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .bp3-menu-item:hover .icon.settings {
+    color: var(--menu-hover-text);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .signout {
+    color: var(--text-color);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .rm-graphs__search .bp3-input,
+.roam-app .bp3-menu.rm-graph-dropdown .bp3-input-group.rm-graphs__search .bp3-input {
+    background-color: var(--page-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: var(--font-size);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .rm-graphs__search .bp3-input::placeholder,
+.roam-app .bp3-menu.rm-graph-dropdown .bp3-input-group.rm-graphs__search .bp3-input::placeholder {
+    color: var(--light-text-color);
+}
+
+.roam-app .bp3-menu.rm-graph-dropdown .rm-graphs__search .bp3-icon,
+.roam-app .bp3-menu.rm-graph-dropdown .bp3-input-group.rm-graphs__search .bp3-icon {
+    color: var(--light-text-color);
+}
+
+.roam-app .roam-sidebar-content .bp3-icon {
+    color: var(--sidebar-icon-color);
+}
+
+.roam-app .roam-sidebar-content .log-button:hover .bp3-icon,
+.roam-app .roam-sidebar-content .top-row:hover .bp3-icon {
+    color: var(--sidebar-icon-hover-color);
+}
+
+.roam-app .roam-sidebar-container .roam-sidebar-content .starred-pages-wrapper {
+    color: var(--text-color);
+}
+
+.roam-app .roam-sidebar-container .roam-sidebar-content .rm-db-title .expand-icon {
+    font-size: 12px;
+    color: var(--light-text-color);
+}
+
+.roam-app .roam-sidebar-container .roam-sidebar-content .starred-pages-wrapper .starred-pages .rm-dnd-separator .rm-dnd-drop-bar {
+    background-color: var(--light-text-color);
+}
+
+.roam-app .roam-sidebar-container .rm-graph-dropdown a {
+    color: var(--text-color);
+}
+
+.roam-app .roam-sidebar-container .rm-graph-dropdown .menu-title {
+    color: var(--light-text-color);
+}
+
+.roam-app .roam-sidebar-container .rm-graph-dropdown .setting {
+    background-color: var(--embed-bg);
+}
+
+.roam-app .roam-sidebar-container .rm-graph-dropdown .setting:hover {
+    background-color: var(--menu-hover-bg);
+}
+
+/* 侧栏 logo 旁文字：日间黑 / 夜间白（刻意硬编码，logo 为深色位图需最高对比；#000000/#FFFFFF 属既有基线） */
+
+body:not(.rm-dark-theme) .roam-sidebar-container img[src*="astrolabe"]~span {
+    color: #000000 !important;
+}
+
+/* 夜间模式保持白色 */
+body.rm-dark-theme .roam-sidebar-container img[src*="astrolabe"]~span {
+    color: #FFFFFF !important;
+}
+
+.roam-app #roam-sidebar-logo:hover {
+    background: transparent !important;
+}
+
+body.rm-dark-theme .roam-app .roam-sidebar-content .top-row:hover,
+body.rm-dark-theme .roam-app .roam-sidebar-content .log-button:hover,
+body.rm-dark-theme .roam-app .roam-sidebar-content .starred-pages .page:hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.roam-app .roam-sidebar-content .starred-pages .page,
+.roam-app .roam-sidebar-content .log-button,
+.roam-app .roam-sidebar-content .top-row {
+    color: var(--text-color) !important;
+}
+
+/* ========================================================= */
+/* 第 7 章附属：右侧边栏（版式见 system.css，此处仅保留配色/字体） */
+/* ========================================================= */
+
+/* ---------- 右侧边栏：roam 字体与配色 ---------- */
+.roam-app #right-sidebar {
+    background-color: var(--bg-color) !important;
+    border-color: oklch(from var(--m-text) l c h / 0.08);
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.roam-app #right-sidebar.closed:hover {
+    background-color: var(--sidebar-hover-bg) !important;
+}
+
+.roam-app #right-sidebar .rm-sidebar-card .rm-sidebar-card-controls {
+    border-color: oklch(from var(--m-text) l c h / 0.08);
+    background-color: var(--bg-color);
+}
+
+.roam-app .sidebar-content .rm-dnd-separator .rm-dnd-drop-bar {
+    background-color: var(--light-text-color);
+}
+
+.roam-app .window-highlight {
+    border-color: var(--color-primary);
+}
+
+.roam-app .pinned:before {
+    color: var(--sidebar-star-color) !important;
+}
+
+.roam-app .pinned-to-top:before {
+    color: var(--m-warn) !important;
+}
+
+.roam-app #right-sidebar .rm-reference-main,
+.roam-app #right-sidebar .rm-sidebar-card {
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.roam-app #right-sidebar .rm-sidebar-outline .rm-title-display,
+.roam-app #right-sidebar .rm-sidebar-outline .rm-title-editing-display,
+.roam-app #right-sidebar .rm-sidebar-outline .rm-title-editing-display textarea {
+    color: var(--title-display-color);
+    font-family: var(--title-font) !important;
+    font-size: var(--fs-page-title) !important;
+}
+
+.roam-app #right-sidebar .rm-sidebar-outline .roam-block-container,
+.roam-app #right-sidebar .rm-zoom .roam-block-container,
+.roam-app #right-sidebar .rm-reference-item .roam-block-container {
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+/* 日间模式：multibar 边框与夜间使用同一透明度逻辑（同变量） */
+body:not(.rm-dark-theme) .rm-multibar,
+body:not(.rm-dark-theme) .rm-multibar .bp3-popover-content,
+body:not(.rm-dark-theme) .rm-multibar .bp3-button,
+body:not(.rm-dark-theme) .roam-app .rm-multibar,
+body:not(.rm-dark-theme) .roam-app .rm-multibar .bp3-popover-content,
+body:not(.rm-dark-theme) .roam-app .rm-multibar .bp3-button {
+    border-color: oklch(from #000 l c h / 0.55) !important;
+}
+
+/* view/edit 两态统一：把 .rm-block__input 展示层与 textarea 编辑层的字号锁为同一规格
+   （行高/行距属版式，由 blueprint.css/system.css 控制，本文件不涉及）
+   作用域：非标题 / 非引用块（标题与引用另有专属规则） */
+.roam-app .roam-block-container:not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3):not(:has(blockquote))>.rm-block-main>.rm-block__input,
+.roam-app .roam-block-container:not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3):not(:has(blockquote))>.rm-block-main>.rm-block__input.rm-block__input--view,
+.roam-app .roam-block-container:not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3):not(:has(blockquote))>.rm-block-main>.rm-block__input>textarea,
+.roam-app .roam-block-container:not(.rm-heading-level-1):not(.rm-heading-level-2):not(.rm-heading-level-3):not(:has(blockquote))>.rm-block-main>.rm-block__input .rm-autocomplete__wrapper>textarea {
+    font-size: var(--fs-body) !important;
+}
+
+/* Bullet 圆点：日间 #3D3B4F，夜间浅色系（淡色，不抢眼） */
+body:not(.rm-dark-theme) .roam-app .rm-bullet .rm-bullet__inner,
+body:not(.rm-dark-theme) .roam-app .rm-bullet.rm-bullet--closed .rm-bullet__inner {
+    background-color: #50616D !important;
+    border-color: oklch(from #3D3B4F l c h / 0.5) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-bullet .rm-bullet__inner,
+body.rm-dark-theme .roam-app .rm-bullet.rm-bullet--closed .rm-bullet__inner {
+    background-color: #E9F1F6 !important;
+    border-color: oklch(from var(--m-text-muted) l c h / 0.5) !important;
+}
+
+/* 展示模式：bullet 不显示 border */
+.roam-app .roam-block-container:not(:focus-within) .rm-bullet .rm-bullet__inner,
+.roam-app .roam-block-container:not(:focus-within) .rm-bullet.rm-bullet--closed .rm-bullet__inner {
+    border-color: transparent !important;
+}
+
+/* 有子块且收起时：bullet 描边（中性柔灰，随主题） */
+.roam-app .roam-block-container:not(:focus-within) .rm-bullet.rm-bullet--closed .rm-bullet__inner {
+    border-color: oklch(from var(--m-text) l c h / 0.18) !important;
+}
+
+/* 编辑态：bullet 颜色回退为 Roam 默认（仅保留无 border，日夜统一） */
+.roam-app .roam-block-container:focus-within .rm-bullet .rm-bullet__inner,
+.roam-app .roam-block-container:focus-within .rm-bullet.rm-bullet--closed .rm-bullet__inner {
+    border-color: transparent !important;
+}
+
+/* ========================================================= */
+/* 8. Block References & Blockquote                          */
+/* ========================================================= */
+
+/* 疑似死代码，待验证：#block-input / #block-input>span>div / #block-input-ghost 三条依赖「精确 id」与旧版
+   底部输入框结构；现代 Roam 块输入框 id 为 block-input-{uid}（Roam.js 的 isRoamBlockTextarea 亦按该前缀
+   判定），需确认精确 id 是否仍存在；一律保留 */
+.roam-app #block-input {
+    background: var(--bg-color);
+}
+
+.roam-app #block-input>span>div {
+    background: var(--bg-color);
+}
+
+.roam-app #block-input-ghost span {
+    color: var(--text-color) !important;
+}
+
+.roam-app .rm-block-ref {
+    border-color: var(--m-tag);
+    color: var(--text-color);
+    font-size: var(--fs-body);
+}
+
+.roam-app .rm-block-ref:hover {
+    background-color: transparent;
+}
+
+.roam-app .block-ref-count-button {
+    color: var(--color-primary);
+}
+
+/* 引用块：展示态与编辑态 .rm-block__input 字号/样式一致 */
+.roam-app :is(.roam-article .rm-bq .rm-block-text, .roam-article .rm-bq .rm-block__input, .roam-article .rm-bq, .rm-bq, blockquote) {
+    background: transparent;
+    color: var(--blockquote-text-color) !important;
+    font-family: var(--quote-font) !important;
+    font-size: var(--fs-quote) !important;
+}
+
+/* 引用块竖条·实际生效路径（2026-09 实测）：Roam 当前用 .rm-bq 的 border-left 渲染竖条，
+   其默认色接近背景导致「看不见」；此处仅改 border-color（颜色类属性），宽度/线型保持 Roam 原样，
+   颜色只引用既有 --blockquote-bar-color / --blockquote-bar-hover-color，不新增色值、不新增 !important */
+.roam-app :is(.rm-bq, .roam-article .rm-bq, blockquote) {
+    border-color: var(--blockquote-bar-color);
+}
+
+.roam-app :is(.rm-bq, .roam-article .rm-bq, blockquote):hover {
+    border-color: var(--blockquote-bar-hover-color);
+}
+
+/* 引用块竖条·备用路径（疑似死代码，待验证）：部分 Roam 版本/第三方主题改用 ::before 画竖条；
+   当前 Roam 实测不渲染该伪元素，保留以兼容其它版本 */
+.roam-app :is(.rm-bq, .roam-article .rm-bq, blockquote)::before {
+    background: var(--blockquote-bar-color);
+}
+
+.roam-app :is(.rm-bq, .roam-article .rm-bq, blockquote):hover::before {
+    background: var(--blockquote-bar-hover-color);
+}
+
+.roam-app :is(.rm-bq, blockquote) :is(em, i) {
+    font-family: var(--quote-italic-font) !important;
+}
+
+.roam-app div>.bp3-icon-caret-down+strong,
+.roam-app div>.bp3-icon-caret-right+strong {
+    color: var(--tree-node-color) !important;
+}
+
+.roam-app .rm-resize-handle:hover {
+    background-color: transparent !important;
+}
+
+/* ========================================================= */
+/* 9. Kanban                                                 */
+/* 已比对 system.css：无相同规则块（本块用主题变量），全部保留 */
+/* ========================================================= */
+
+.roam-app .kanban-board {
+    background: transparent;
+}
+
+.roam-app .kanban-card {
+    background: var(--kanban-card-bg);
+}
+
+.roam-app .kanban-card:hover {
+    background: var(--kanban-card-hover-bg);
+}
+
+.roam-app .kanban-title {
+    border-color: var(--color-subtle-border);
+    color: var(--heading-h2-color);
+    font-size: 0.95rem;
+}
+
+.roam-app .kanban-column {
+    background: var(--kanban-column-bg);
+}
+
+/* ========================================================= */
+/* 10. Diagram — 完整迁移自 site.css，颜色已改为主题变量            */
+/* blueprint.css 仅 .bp3-icon-diagram-tree 图标，无布局/颜色   */
+/* ========================================================= */
+
+/* 根变量（覆盖 JS 内联） */
+.roam-app .rm-diagram {
+    --edge-stroke-color: oklch(from var(--m-text) l c h / 0.28) !important;
+    --global-edge-stroke-color: oklch(from var(--m-text) l c h / 0.24) !important;
+    --group-title-fill-color: oklch(from var(--m-text) l c h / 0.18) !important;
+    --diagram-background-color: var(--bg-color) !important;
+    --group-area-fill-color: oklch(from var(--m-text) l c h / 0.08) !important;
+    --block-fill-color: var(--page-color) !important;
+    --block-text-color: var(--text-color) !important;
+    --group-title-text-color: var(--text-color) !important;
+    --block-font-size: var(--fs-body) !important;
+    --group-title-font-size: var(--fs-h1) !important;
+    --block-unset-max-width: 200px !important;
+    --block-text-align: start !important;
+
+    /* 容器底色：原独立 .rm-diagram 规则已并入本规则（2026-09 合并同选择器，覆盖关系不变）；
+       --block-unset-max-width / --block-text-align 本文件内无引用，但由 Roam Diagram JS 读取，故保留 */
+    background-color: var(--diagram-background-color);
+}
+
+.roam-app .rm-diagram .react-flow__node-toolbar {
+    background-color: var(--page-color);
+}
+
+/* --item-color 由 Roam Diagram JS 按色板逐项内联注入，本文件不定义（同类：Excalidraw 的 --swatch-color） */
+.roam-app .rm-diagram .rm-simple-color-picker .rm-simple-color-picker-item {
+    background-color: var(--item-color);
+}
+
+.roam-app .rm-diagram .rm-diagram-helper-panel .rm-diagram-properties-panel__content {
+    color: oklch(from var(--m-text) l c h / 0.56);
+}
+
+.roam-app .rm-diagram .rm-diagram-helper-panel .rm-diagram-properties-panel__content--header {
+    font-size: 1.2em;
+}
+
+.roam-app .rm-diagram .rm-diagram-helper-panel--inline .rm-diagram-properties-panel__content {
+    font-size: 1em;
+}
+
+.roam-app .rm-diagram .rm-diagram-helper-panel--maximized .rm-diagram-properties-panel__content {
+    font-size: 1.2em;
+}
+
+.roam-app .rm-diagram .rm-diagram-properties-panel {
+    background-color: var(--page-color);
+}
+
+.roam-app .rm-diagram .rm-diagram-properties-panel__content {
+    font-size: 12px;
+}
+
+.roam-app .rm-diagram .rm-diagram-properties-panel__content .bp3-button {
+    font-size: 12px;
+}
+
+.roam-app .rm-diagram .rm-diagram-properties-panel__numeric-input input[type="text"] {
+    font-size: 0.9em;
+}
+
+.roam-app .rm-diagram .react-flow__connection-line path {
+    stroke: var(--global-edge-stroke-color);
+}
+
+.roam-app .rm-diagram .react-flow__connection-line circle {
+    stroke: var(--global-edge-stroke-color);
+    fill: var(--page-color);
+}
+
+.roam-app .rm-diagram .react-flow__edge.selected .react-flow__edge-path,
+.roam-app .rm-diagram .react-flow__edge:focus .react-flow__edge-path,
+.roam-app .rm-diagram .react-flow__edge:focus-visible .react-flow__edge-path {
+    stroke: var(--edge-stroke-color);
+}
+
+.roam-app .rm-diagram .react-flow__edge.selected .react-flow__edge-interaction {
+    stroke: var(--edge-stroke-color);
+}
+
+.roam-app .rm-diagram .react-flow__edge-path {
+    stroke: var(--edge-stroke-color);
+    fill: none;
+}
+
+.roam-app .rm-diagram .rm-diagram-node__resize-control {
+    background-color: var(--page-color);
+}
+
+.roam-app .rm-diagram .react-flow__nodesselection-rect {
+    background-color: oklch(from var(--m-primary) l c h / 0.16);
+}
+
+.roam-app .rm-diagram .react-flow__node-selection-rect {
+    background-color: oklch(from var(--m-primary) l c h / 0.16);
+}
+
+.roam-app .rm-diagram .react-flow__node-group {
+    font-size: unset;
+    color: unset;
+    background-color: var(--group-area-fill-color);
+}
+
+.roam-app .rm-diagram .react-flow__node-group .rm-node-group__title-inner-wrapper {
+    background-color: var(--group-title-fill-color);
+    font-size: var(--group-title-font-size, 20px);
+    color: var(--group-title-text-color);
+}
+
+.roam-app .rm-diagram .react-flow__node-group .react-flow__handle.source {
+    background: unset;
+}
+
+.roam-app .rm-diagram .react-flow__node-block {
+    font-size: var(--block-font-size);
+    color: var(--block-text-color);
+    background-color: var(--block-fill-color);
+}
+
+.roam-app .rm-diagram .react-flow__node-block .react-flow__handle.source {
+    background: unset;
+}
+
+.roam-app .rm-diagram .react-flow__node.react-flow__node-block {
+    --block-fill-color: var(--page-color) !important;
+}
+
+.roam-app .rm-diagram .rm-selected-duplicate-block::after {
+    background: repeating-linear-gradient(-45deg, oklch(from var(--m-text) l c h / 0.28), oklch(from var(--m-text) l c h / 0.28) 10px, oklch(from var(--m-primary) l c h / 0.18) 10px, oklch(from var(--m-primary) l c h / 0.18) 20px);
+}
+
+/* diagram 块内文案（含 (empty)）日间黑色、夜间白色，覆盖内联 color */
+.roam-app .rm-diagram .rm-parsed-block-string span {
+    color: var(--text-color) !important;
+}
+
+.roam-app .rm-diagram-pane-context-menu {
+    background: var(--page-color);
+}
+
+.roam-app .rm-diagram-minimap__node-block {
+    fill: var(--block-fill-color);
+}
+
+.roam-app .rm-diagram-minimap__node-group {
+    fill: var(--group-area-fill-color);
+}
+
+/* 夜间：Diagram minimap 降低高亮填充，避免浅蓝块过曝 */
+body.rm-dark-theme .roam-app .rm-diagram-minimap__node-block {
+    fill: oklch(from var(--m-text) l c h / 0.22);
+    stroke: oklch(from var(--m-text-muted) l c h / 0.35);
+}
+
+body.rm-dark-theme .roam-app .rm-diagram-minimap__node-group {
+    fill: oklch(from var(--m-text) l c h / 0.14);
+    stroke: oklch(from var(--m-text-muted) l c h / 0.28);
+}
+
+/* 夜间：React Flow minimap 面板本体配色（.react-flow__minimap / rf__minimap） */
+body.rm-dark-theme .roam-app .rm-diagram .react-flow__minimap {
+    background-color: oklch(from var(--m-ink) l c h / 0.42) !important;
+    border-color: oklch(from var(--m-text-muted) l c h / 0.32) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-diagram .react-flow__minimap svg {
+    background-color: transparent !important;
+}
+
+.roam-app .rm-diagram-title-panel {
+    background-color: var(--page-color);
+}
+
+.roam-app .rm-diagram-title {
+    color: var(--text-color);
+}
+
+.roam-app .rm-diagram-title--empty {
+    color: var(--light-text-color);
+}
+
+.roam-app .rm-diagram-title::placeholder {
+    color: var(--light-text-color);
+}
+
+/* ========================================================= */
+/* 11. Tags & Labels                                         */
+/* 本章 !important 根因（按组）：压 Roam 默认标签样式（蓝字+下划线）与通用标签规则自身更高的权重 */
+/* ========================================================= */
+
+/* 已删死规则 .roam-app .rm-page-ref--link { color: var(--color-primary) }：日间被下方
+   body:not(.rm-dark-theme) 规则、夜间被 Dark Mode 章同名规则（均带 !important）接管，从未生效
+   （2026-09 层叠分析证实） */
+
+body:not(.rm-dark-theme) .roam-app .rm-page-ref--link,
+body:not(.rm-dark-theme) .roam-app a.rm-alias--page,
+body:not(.rm-dark-theme) .roam-app a.rm-alias--block {
+    color: var(--m-page-ref) !important;
+}
+
+body:not(.rm-dark-theme) .roam-app .rm-page-ref--link:hover,
+body:not(.rm-dark-theme) .roam-app a.rm-alias--page:hover,
+body:not(.rm-dark-theme) .roam-app a.rm-alias--block:hover {
+    color: var(--m-page-ref-hover) !important;
+}
+
+/* 学术标签（Academic Tag）：小型大写 + 底线下划线，排除 #Streamer 及 theorem/definition/proof/problem/counter/assumption（后者有专用配色） */
+.roam-app span.rm-page-ref--tag:not([data-tag="Streamer"]):not([data-tag="theorem"]):not([data-tag="definition"]):not([data-tag="proof"]):not([data-tag="problem"]):not([data-tag="counter"]):not([data-tag="assumption"]),
+.roam-app span.rm-page-ref[data-tag]:not([data-tag="Streamer"]):not([data-tag="theorem"]):not([data-tag="definition"]):not([data-tag="proof"]):not([data-tag="problem"]):not([data-tag="counter"]):not([data-tag="assumption"]) {
+    color: var(--m-tag) !important;
+    font-family: var(--tag-font), var(--body-font) !important;
+    font-size: var(--fs-tag) !important;
+    background: transparent !important;
+}
+
+.roam-app span.rm-page-ref--tag:not([data-tag="Streamer"]):not([data-tag="theorem"]):not([data-tag="definition"]):not([data-tag="proof"]):not([data-tag="problem"]):not([data-tag="counter"]):not([data-tag="assumption"]):hover,
+.roam-app span.rm-page-ref[data-tag]:not([data-tag="Streamer"]):not([data-tag="theorem"]):not([data-tag="definition"]):not([data-tag="proof"]):not([data-tag="problem"]):not([data-tag="counter"]):not([data-tag="assumption"]):hover {
+    background: var(--tag-hover-bg) !important;
+}
+
+/* 学术节点标签基础样式：与通用学术标签一致（下划线、padding、font-variant 等），仅配色由下方规则覆盖 */
+.roam-app span.rm-page-ref--tag[data-tag="theorem"],
+.roam-app span.rm-page-ref[data-tag="theorem"],
+.roam-app span.rm-page-ref--tag[data-tag="definition"],
+.roam-app span.rm-page-ref[data-tag="definition"],
+.roam-app span.rm-page-ref--tag[data-tag="proof"],
+.roam-app span.rm-page-ref[data-tag="proof"],
+.roam-app span.rm-page-ref--tag[data-tag="problem"],
+.roam-app span.rm-page-ref[data-tag="problem"],
+.roam-app span.rm-page-ref--tag[data-tag="counter"],
+.roam-app span.rm-page-ref[data-tag="counter"],
+.roam-app span.rm-page-ref--tag[data-tag="assumption"],
+.roam-app span.rm-page-ref[data-tag="assumption"],
+.roam-app span[data-link-title="theorem"],
+.roam-app span[data-link-title="definition"],
+.roam-app span[data-link-title="proof"],
+.roam-app span[data-link-title="problem"],
+.roam-app span[data-link-title="counter"],
+.roam-app span[data-link-title="assumption"] {
+    font-family: var(--tag-font), var(--body-font) !important;
+    font-size: var(--fs-tag) !important;
+    background: transparent !important;
+}
+
+.roam-app span.rm-page-ref--tag[data-tag="theorem"]:hover,
+.roam-app span.rm-page-ref[data-tag="theorem"]:hover,
+.roam-app span[data-link-title="theorem"]:hover,
+.roam-app span.rm-page-ref--tag[data-tag="definition"]:hover,
+.roam-app span.rm-page-ref[data-tag="definition"]:hover,
+.roam-app span[data-link-title="definition"]:hover,
+.roam-app span.rm-page-ref--tag[data-tag="proof"]:hover,
+.roam-app span.rm-page-ref[data-tag="proof"]:hover,
+.roam-app span[data-link-title="proof"]:hover,
+.roam-app span.rm-page-ref--tag[data-tag="problem"]:hover,
+.roam-app span.rm-page-ref[data-tag="problem"]:hover,
+.roam-app span[data-link-title="problem"]:hover,
+.roam-app span.rm-page-ref--tag[data-tag="counter"]:hover,
+.roam-app span.rm-page-ref[data-tag="counter"]:hover,
+.roam-app span[data-link-title="counter"]:hover,
+.roam-app span.rm-page-ref--tag[data-tag="assumption"]:hover,
+.roam-app span.rm-page-ref[data-tag="assumption"]:hover,
+.roam-app span[data-link-title="assumption"]:hover {
+    background: var(--tag-hover-bg) !important;
+}
+
+/* 学术标签地图（2026-09 补注）：
+   ① 通用标签：琥珀 --m-tag（日 #CA6924 / 夜 #E8A84B），已排除 #Streamer 与下列 6 个学术标签；
+   ② 学术标签日间文字：#12638C 绀蓝 / #08734E 松柏绿 / #925014 琥珀 / #7030DB 紫 /
+      #A52F2F 丹 / #087067 青碧；背景保留原色；夜间统一换亮色 #48C0A3 / #2ADD9C / #E8A84B / #A78BFA / #E85A5A / #2DD4BF；
+   ③ 搜索菜单同名标签（.rm-menu-item:has(...)）沿用同组色，保证下拉与正文一致。
+   注意：每条色都同时命中 3 种选择器形态（.rm-page-ref--tag[data-tag] / .rm-page-ref[data-tag] /
+   span[data-link-title]），改色需三处同步 */
+.roam-app span.rm-page-ref--tag[data-tag="theorem"],
+.roam-app span.rm-page-ref[data-tag="theorem"],
+.roam-app span[data-link-title="theorem"] {
+    color: #12638C !important;
+    background-color: oklch(from #177CB0 l c h / 0.15) !important;
+}
+
+.roam-app span.rm-page-ref--tag[data-tag="definition"],
+.roam-app span.rm-page-ref[data-tag="definition"],
+.roam-app span[data-link-title="definition"] {
+    color: #08734E !important;
+    background-color: oklch(from #21A675 l c h / 0.15) !important;
+}
+
+.roam-app span.rm-page-ref--tag[data-tag="proof"],
+.roam-app span.rm-page-ref[data-tag="proof"],
+.roam-app span[data-link-title="proof"] {
+    color: #925014 !important;
+    background-color: oklch(from #CA6924 l c h / 0.15) !important;
+}
+
+.roam-app span.rm-page-ref--tag[data-tag="problem"],
+.roam-app span.rm-page-ref[data-tag="problem"],
+.roam-app span[data-link-title="problem"] {
+    color: #7030DB !important;
+    background-color: oklch(from #7C3AED l c h / 0.15) !important;
+}
+
+.roam-app span.rm-page-ref--tag[data-tag="counter"],
+.roam-app span.rm-page-ref[data-tag="counter"],
+.roam-app span[data-link-title="counter"] {
+    color: #A52F2F !important;
+    background-color: oklch(from #D23B3B l c h / 0.15) !important;
+}
+
+.roam-app span.rm-page-ref--tag[data-tag="assumption"],
+.roam-app span.rm-page-ref[data-tag="assumption"],
+.roam-app span[data-link-title="assumption"] {
+    color: #087067 !important;
+    background-color: oklch(from #0D9488 l c h / 0.15) !important;
+}
+
+.roam-app .rm-menu-item:has(span[data-link-title="theorem"]),
+.roam-app .rm-menu-item:has(span[data-tag="theorem"]),
+.roam-app .bp3-menu-item:has(span[data-link-title="theorem"]),
+.roam-app .bp3-menu-item:has(span[data-tag="theorem"]) {
+    background-color: oklch(from #177CB0 l c h / 0.15) !important;
+    color: #12638C !important;
+}
+
+.roam-app .rm-menu-item:has(span[data-link-title="definition"]),
+.roam-app .rm-menu-item:has(span[data-tag="definition"]),
+.roam-app .bp3-menu-item:has(span[data-link-title="definition"]),
+.roam-app .bp3-menu-item:has(span[data-tag="definition"]) {
+    background-color: oklch(from #21A675 l c h / 0.15) !important;
+    color: #08734E !important;
+}
+
+.roam-app .rm-menu-item:has(span[data-link-title="proof"]),
+.roam-app .rm-menu-item:has(span[data-tag="proof"]),
+.roam-app .bp3-menu-item:has(span[data-link-title="proof"]),
+.roam-app .bp3-menu-item:has(span[data-tag="proof"]) {
+    background-color: oklch(from #CA6924 l c h / 0.15) !important;
+    color: #925014 !important;
+}
+
+.roam-app .rm-menu-item:has(span[data-link-title="problem"]),
+.roam-app .rm-menu-item:has(span[data-tag="problem"]),
+.roam-app .bp3-menu-item:has(span[data-link-title="problem"]),
+.roam-app .bp3-menu-item:has(span[data-tag="problem"]) {
+    background-color: oklch(from #7C3AED l c h / 0.15) !important;
+    color: #7030DB !important;
+}
+
+.roam-app .rm-menu-item:has(span[data-link-title="counter"]),
+.roam-app .rm-menu-item:has(span[data-tag="counter"]),
+.roam-app .bp3-menu-item:has(span[data-link-title="counter"]),
+.roam-app .bp3-menu-item:has(span[data-tag="counter"]) {
+    background-color: oklch(from #D23B3B l c h / 0.15) !important;
+    color: #A52F2F !important;
+}
+
+.roam-app .rm-menu-item:has(span[data-link-title="assumption"]),
+.roam-app .rm-menu-item:has(span[data-tag="assumption"]),
+.roam-app .bp3-menu-item:has(span[data-link-title="assumption"]),
+.roam-app .bp3-menu-item:has(span[data-tag="assumption"]) {
+    background-color: oklch(from #0D9488 l c h / 0.15) !important;
+    color: #087067 !important;
+}
+
+/* 学术节点标签夜间模式：使用较亮色保证深色背景可读 */
+body.rm-dark-theme .roam-app span.rm-page-ref--tag[data-tag="theorem"],
+body.rm-dark-theme .roam-app span.rm-page-ref[data-tag="theorem"],
+body.rm-dark-theme .roam-app span[data-link-title="theorem"] {
+    color: #48C0A3 !important;
+    background-color: oklch(from #48C0A3 l c h / 0.18) !important;
+}
+
+body.rm-dark-theme .roam-app span.rm-page-ref--tag[data-tag="definition"],
+body.rm-dark-theme .roam-app span.rm-page-ref[data-tag="definition"],
+body.rm-dark-theme .roam-app span[data-link-title="definition"] {
+    color: #2ADD9C !important;
+    background-color: oklch(from #2ADD9C l c h / 0.18) !important;
+}
+
+body.rm-dark-theme .roam-app span.rm-page-ref--tag[data-tag="proof"],
+body.rm-dark-theme .roam-app span.rm-page-ref[data-tag="proof"],
+body.rm-dark-theme .roam-app span[data-link-title="proof"] {
+    color: #E8A84B !important;
+    background-color: oklch(from #E8A84B l c h / 0.18) !important;
+}
+
+body.rm-dark-theme .roam-app span.rm-page-ref--tag[data-tag="problem"],
+body.rm-dark-theme .roam-app span.rm-page-ref[data-tag="problem"],
+body.rm-dark-theme .roam-app span[data-link-title="problem"] {
+    color: #A78BFA !important;
+    background-color: oklch(from #A78BFA l c h / 0.18) !important;
+}
+
+body.rm-dark-theme .roam-app span.rm-page-ref--tag[data-tag="counter"],
+body.rm-dark-theme .roam-app span.rm-page-ref[data-tag="counter"],
+body.rm-dark-theme .roam-app span[data-link-title="counter"] {
+    color: #E85A5A !important;
+    background-color: oklch(from #E85A5A l c h / 0.18) !important;
+}
+
+body.rm-dark-theme .roam-app span.rm-page-ref--tag[data-tag="assumption"],
+body.rm-dark-theme .roam-app span.rm-page-ref[data-tag="assumption"],
+body.rm-dark-theme .roam-app span[data-link-title="assumption"] {
+    color: #2DD4BF !important;
+    background-color: oklch(from #2DD4BF l c h / 0.18) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-link-title="theorem"]),
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-tag="theorem"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-link-title="theorem"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-tag="theorem"]) {
+    background-color: oklch(from #48C0A3 l c h / 0.18) !important;
+    color: #48C0A3 !important;
+}
+
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-link-title="definition"]),
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-tag="definition"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-link-title="definition"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-tag="definition"]) {
+    background-color: oklch(from #2ADD9C l c h / 0.18) !important;
+    color: #2ADD9C !important;
+}
+
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-link-title="proof"]),
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-tag="proof"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-link-title="proof"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-tag="proof"]) {
+    background-color: oklch(from #E8A84B l c h / 0.18) !important;
+    color: #E8A84B !important;
+}
+
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-link-title="problem"]),
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-tag="problem"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-link-title="problem"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-tag="problem"]) {
+    background-color: oklch(from #A78BFA l c h / 0.18) !important;
+    color: #A78BFA !important;
+}
+
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-link-title="counter"]),
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-tag="counter"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-link-title="counter"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-tag="counter"]) {
+    background-color: oklch(from #E85A5A l c h / 0.18) !important;
+    color: #E85A5A !important;
+}
+
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-link-title="assumption"]),
+body.rm-dark-theme .roam-app .rm-menu-item:has(span[data-tag="assumption"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-link-title="assumption"]),
+body.rm-dark-theme .roam-app .bp3-menu-item:has(span[data-tag="assumption"]) {
+    background-color: oklch(from #2DD4BF l c h / 0.18) !important;
+    color: #2DD4BF !important;
+}
+
+/* ========================================================= */
+/* 12. Highlights (.rm-highlight 相关，参考 system.css)      */
+/* 已比对 system.css：本块用主题变量，与 system 硬编码色不同，全部保留 */
+/* 2026-09 调整（用户明确要求改配色/形态）：高亮统一为黄色系（日 #F0C239 缃色；夜同色 40% 透明），
+   并由「只染下半行的渐层」恢复为「整块实色全覆盖文字」 */
+/* ========================================================= */
+
+/* 文字高亮：整块实色全覆盖（不再用 linear-gradient 只染下半行） */
+.roam-app .rm-highlight {
+    background-color: var(--highlight-yellow);
+    color: var(--highlight-text);
+}
+
+.roam-app .block-highlight-blue {
+    background: var(--block-highlight-bg);
+}
+
+/* ========================================================= */
+/* 13. Settings & Plugins                                    */
+/* 已比对 system.css：顶栏版式已删仅保留配色/字体；Speech to Roam 隐藏、find-or-create 等为 roam 独有 */
+/* 本章 !important 根因地图（254 处按子区归类，2026-09 补注）：
+   ① 顶栏 / find-or-create / sync / Toast / 弹层菜单 → 压 Roam 内联 style 与 Blueprint 自带样式；
+   ② Live AI、AI 命令菜单、扩展市场、Workbench 表格 → 第三方插件动态渲染，类名与内联色由插件注入；
+   ③ 设置面板（含插件设置页 panel-config）→ 面板容器自身带色，不用 !important 压不住；
+   ④ 日期选择器 / 自动补全 → 覆盖 react-day-picker 与 Roam 内联 rgb 值；
+   子区顺序：Tooltip → Hotkeys → Disabled → 弹层统一 → bp3 菜单 → 确认弹窗 → Live AI → AI 命令菜单 →
+   设置面板/扩展市场 → Section 标题 → Depot readme → 设置 Dialog → 日期选择器 → 自动补全 */
+/* ========================================================= */
+
+/* ---------- 顶栏 / dropzone / find-or-create / sync：roam 配色与字体 ---------- */
+.roam-app .rm-topbar,
+.roam-app .rm-topbar-zen {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.roam-app .rm-files-dropzone--active {
+    background-color: var(--sidebar-hover-bg) !important;
+}
+
+#find-or-create-input {
+    background-color: var(--find-input-bg) !important;
+    color: var(--text-color) !important;
+    font-family: var(--body-font);
+}
+
+.rm-find-or-create-wrapper .bp3-icon-search {
+    color: var(--light-text-color) !important;
+}
+
+#find-or-create-input:focus {
+    background-color: var(--find-input-focus-bg) !important;
+    border-color: var(--color-primary) !important;
+}
+
+.roam-app .rm-find-or-create-wrapper .rm-menu-item .rm-search-title .rm-label {
+    color: var(--color-primary);
+}
+
+.roam-app .rm-find-or-create-wrapper .rm-menu-item .rm-search-list-item-title,
+.roam-app .rm-find-or-create-wrapper .rm-menu-item .rm-search-list-item {
+    color: var(--light-text-color);
+    font-family: var(--body-font);
+}
+
+.roam-app .rm-sync--saving-local {
+    background-color: var(--m-warn);
+}
+
+.roam-app .rm-sync--saving-remote {
+    background-color: var(--color-secondary);
+}
+
+.roam-app .rm-sync--synced {
+    background-color: var(--checkbox-checked-color);
+}
+
+.bp3-popover .bp3-popover-content:has(.rm-find-or-create__menu) {
+    background-color: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+.bp3-menu.rm-find-or-create__menu {
+    background-color: transparent !important;
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-menu.rm-find-or-create__menu .rm-menu-item:hover,
+.bp3-menu.rm-find-or-create__menu .rm-menu-item.bp3-active {
+    background-color: var(--color-primary-light) !important;
+}
+
+.bp3-menu.rm-find-or-create__menu .rm-menu-item:hover .rm-search-title,
+.bp3-menu.rm-find-or-create__menu .rm-menu-item.bp3-active .rm-search-title,
+.bp3-menu.rm-find-or-create__menu .rm-menu-item:hover .rm-search-list-item-title,
+.bp3-menu.rm-find-or-create__menu .rm-menu-item.bp3-active .rm-search-list-item-title {
+    color: var(--color-primary) !important;
+}
+
+.rm-find-or-create__menu .rm-new-page {
+    color: var(--color-secondary) !important;
+}
+
+.rm-sync-tooltip__content {
+    font-family: var(--body-font);
+}
+
+.rm-sync-tooltip__title {
+    color: var(--text-color) !important;
+    font-family: var(--heading-font) !important;
+    font-size: 1.1rem !important;
+}
+
+.rm-sync-tooltip__text,
+.rm-sync-tooltip__content>div>div {
+    color: var(--text-color) !important;
+    font-family: var(--body-font) !important;
+    font-size: 0.95rem !important;
+}
+
+.rm-sync-tooltip__text strong {
+    color: var(--color-primary) !important;
+}
+
+.rm-sync-tooltip__last-sync-time {
+    color: var(--light-text-color) !important;
+    font-size: 0.85rem !important;
+    font-family: var(--code-font) !important;
+}
+
+/* Tooltip（根因①：气泡内文字走 Blueprint 默认色，深色底需覆盖） */
+/* Tooltip */
+.bp3-tooltip .bp3-popover-content div {
+    color: var(--tooltip-text);
+}
+
+.rm-extensions-settings .rm-extensions-installed .rm-extension-installed__name {
+    font-size: 0.875rem;
+}
+
+/* Hotkeys */
+.rm-hotkeys-action,
+.rm-settings-panel__section .rm-depot-readme-wrapper h1,
+.rm-settings-panel__section .rm-depot-readme-wrapper h2,
+.rm-settings-panel__section .rm-depot-readme-wrapper h3,
+.rm-settings-panel__section .rm-depot-readme-wrapper p,
+.rm-settings-panel__section .rm-depot-readme-wrapper li,
+.rm-settings-panel__section .rm-depot-readme-wrapper a,
+.rm-settings-panel__section .rm-depot-readme-wrapper strong {
+    color: var(--color-primary);
+}
+
+/* Disabled button（根因①：Blueprint 的 disabled 文本色在深色底不可读） */
+/* Disabled button */
+.bp3-button.bp3-disabled,
+.bp3-button.bp3-disabled .bp3-button-text {
+    color: var(--btn-disabled-text) !important;
+}
+
+/* 弹层统一底色/文字（根因①③：这些弹层挂在 body 下、脱离 .roam-app，Blueprint 自带不透明底色） */
+:is(.bp3-popover .bp3-popover-content, .bp3-popover2 .bp3-popover2-content),
+.bp3-dialog,
+.bp3-context-menu,
+.bp3-toast,
+.bp3-card,
+.rm-command-palette {
+    background: var(--ui-surface-bg) !important;
+    color: var(--ui-surface-text) !important;
+}
+
+/* Toast 内链接：Blueprint 默认白/浅蓝仅对彩色 intent 背景成立；本主题已把 .bp3-toast 背景
+   统一为 --ui-surface-bg（日间浅色 / 夜间深色），故链接改用主题双链色 --m-page-ref 保证可读
+   （日间 #0A7F75 对浅背景对比度 ≈4.5:1，夜间 #2DD4BF 对深背景亦可读） */
+body:not(.rm-dark-theme) .bp3-toast a,
+body:not(.rm-dark-theme) .bp3-toast[class*="bp3-intent-"] a {
+    color: var(--m-page-ref) !important;
+}
+
+body:not(.rm-dark-theme) .bp3-toast a:hover,
+body:not(.rm-dark-theme) .bp3-toast[class*="bp3-intent-"] a:hover {
+    color: var(--m-page-ref-hover, var(--m-page-ref)) !important;
+}
+
+body.rm-dark-theme .bp3-toast a,
+body.rm-dark-theme .bp3-toast[class*="bp3-intent-"] a {
+    color: var(--m-page-ref) !important;
+}
+
+body.rm-dark-theme .bp3-toast a:hover,
+body.rm-dark-theme .bp3-toast[class*="bp3-intent-"] a:hover {
+    color: var(--m-page-ref-hover, var(--m-page-ref)) !important;
+}
+
+/* bp3-popover 相关版式照搬 system.css，配色与字体保留 roam 设置 */
+
+.bp3-menu {
+    font-family: var(--body-font);
+    background: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-menu-item {
+    color: var(--text-color) !important;
+}
+
+.bp3-menu-item:hover,
+.bp3-menu-item.bp3-active {
+    background-color: var(--menu-hover-bg) !important;
+    color: var(--menu-hover-text) !important;
+}
+
+.bp3-menu-item .bp3-icon {
+    color: var(--light-text-color);
+}
+
+.bp3-menu-item:hover .bp3-icon,
+.bp3-menu-item.bp3-active .bp3-icon {
+    color: var(--menu-hover-text) !important;
+}
+
+/* 页面标题 ⋮ 菜单：隐藏链接下划线高亮 */
+.bp3-popover-arrow-fill {
+    fill: var(--popover-bg) !important;
+}
+
+.bp3-popover-arrow-border {
+    fill: transparent !important;
+}
+
+/* 块右键菜单：内联样式按钮（对齐 / H1–H3）覆盖为主题色 */
+.bp3-popover-content .bp3-menu .flex-h-box button {
+    background-color: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-popover-content .bp3-menu .flex-h-box button:hover {
+    background-color: var(--menu-hover-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--menu-hover-text) !important;
+}
+
+.bp3-popover-content .bp3-menu .flex-h-box button .bp3-icon-standard,
+.bp3-popover-content .bp3-menu .flex-h-box button .bp3-icon {
+    color: var(--light-text-color) !important;
+}
+
+.bp3-popover-content .bp3-menu .flex-h-box button:hover .bp3-icon-standard,
+.bp3-popover-content .bp3-menu .flex-h-box button:hover .bp3-icon {
+    color: var(--menu-hover-text) !important;
+}
+
+.bp3-popover-content .bp3-menu .flex-h-box button[style*="rgba(72, 176, 240"] {
+    background-color: var(--color-primary-light) !important;
+    border-color: oklch(from var(--m-primary) l c h / 0.35) !important;
+}
+
+.bp3-popover-content .bp3-menu .flex-h-box button[style*="rgba(72, 176, 240"] .bp3-icon-standard,
+.bp3-popover-content .bp3-menu .flex-h-box button[style*="rgba(72, 176, 240"] .bp3-icon {
+    color: var(--color-primary) !important;
+}
+
+.bp3-popover-content .bp3-menu .bp3-menu-divider {
+    border-color: var(--color-subtle-border);
+}
+
+.bp3-overlay:has(.rm-modal-dialog--confirmation-with-content) .bp3-overlay-backdrop {
+    background-color: var(--bg-color) !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content,
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .confirmation-content-dialog.rm-close-pinned-sidebar-window {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .confirmation-content-header {
+    color: var(--text-color) !important;
+    font-family: inherit !important;
+    font-size: 1.05rem !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .confirmation-content,
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .rm-close-pinned-sidebar-window__content {
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .rm-bq.rm-sidebar-window-display-str {
+    background: transparent !important;
+    border-color: var(--color-primary);
+    color: var(--text-color) !important;
+    font-family: inherit !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .rm-close-pinned-sidebar-window__content__end-hint {
+    color: var(--text-color) !important;
+    font-size: 0.9rem;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .confirmation-content-buttons .bp3-button {
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .confirmation-content-buttons .bp3-button.bp3-minimal:hover {
+    background-color: var(--confirmation-btn-hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .confirmation-content-buttons .confirm-button.bp3-intent-primary {
+    background-color: var(--solid-primary-bg) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--on-accent) !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .confirmation-content-buttons .confirm-button.bp3-intent-primary:hover {
+    background-color: var(--color-primary-light) !important;
+    border-color: var(--color-primary-light) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog.rm-modal-dialog--confirmation-with-content .confirmation-content-buttons .bp3-button .bp3-icon {
+    color: inherit !important;
+}
+
+/* Live AI Chat 面板 (full-results-modal)：日夜间配色与字体 */
+.bp3-dialog.full-results-modal,
+.bp3-dialog.full-results-modal .full-results-header,
+.bp3-dialog.full-results-modal .full-results-content-container,
+.bp3-dialog.full-results-modal .full-results-chat-container,
+.bp3-dialog.full-results-modal .full-results-chat-panel,
+.bp3-dialog.full-results-modal .full-results-chat-messages,
+.bp3-dialog.full-results-modal .full-results-chat-input-area {
+    background: var(--page-color) !important;
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-title.bp3-heading {
+    color: var(--title-display-color);
+    font-family: var(--heading-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-control-button,
+.bp3-dialog.full-results-modal .full-results-close-button {
+    color: var(--light-text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-control-button:hover,
+.bp3-dialog.full-results-modal .full-results-close-button:hover {
+    color: var(--text-color);
+    background-color: var(--menu-hover-bg);
+}
+
+.bp3-dialog.full-results-modal .full-results-control-button .bp3-icon,
+.bp3-dialog.full-results-modal .full-results-close-button .bp3-icon {
+    color: inherit;
+}
+
+.bp3-dialog.full-results-modal .edge-hover-button {
+    color: var(--light-text-color);
+    background: transparent;
+}
+
+.bp3-dialog.full-results-modal .edge-hover-button:hover {
+    color: var(--color-primary);
+    background-color: var(--hover-primary-soft);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-header,
+.bp3-dialog.full-results-modal .full-results-chat-info-text,
+.bp3-dialog.full-results-modal .full-results-chat-info-text span {
+    color: var(--light-text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-welcome,
+.bp3-dialog.full-results-modal .full-results-chat-assistant-message {
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-assistant-message.chat-help p,
+.bp3-dialog.full-results-modal .full-results-chat-assistant-message.chat-help strong {
+    color: var(--text-color);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-assistant-message.chat-help div[style*="font-size: 12px"] {
+    color: var(--light-text-color);
+}
+
+/* Live AI：夜间助手气泡 — 避免 oklch(from var(--m-text)…) 低透明叠在深色上发灰；用弹层实色衬底 */
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-assistant-message,
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-message.assistant .full-results-chat-text {
+    background-color: var(--popover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-assistant-message :is(p, li, span, div, strong, em, h1, h2, h3, h4, h5, h6, ol, ul, blockquote),
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-message.assistant .full-results-chat-text :is(p, li, span, div, strong, em, h1, h2, h3, h4, h5, h6, ol, ul, blockquote) {
+    color: inherit !important;
+}
+
+/* Live AI：用户消息气泡（日/夜），主色浅衬底 + 正文色 */
+.bp3-dialog.full-results-modal .full-results-chat-message.user .full-results-chat-text {
+    background-color: var(--hover-primary) !important;
+    color: var(--text-color);
+}
+
+/* 夜间用户气泡：实心主色 + 缟色字（与发送键同级，避免半透明主色在玄青底发污） */
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-message.user .full-results-chat-text {
+    background-color: var(--solid-primary-bg) !important;
+    color: var(--on-accent) !important;
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-message.user .full-results-chat-text :is(p, li, span, div, strong, em, ol, ul) {
+    color: inherit !important;
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-suggestions button {
+    color: var(--text-color);
+    background-color: var(--embed-bg);
+    border-color: var(--color-subtle-border);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-suggestions button:hover {
+    color: var(--menu-hover-text);
+    background-color: var(--menu-hover-bg);
+    border-color: var(--color-subtle-border);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-suggestions button .bp3-icon {
+    color: var(--light-text-color);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-suggestions button:hover .bp3-icon {
+    color: inherit;
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-input.bp3-input {
+    background: var(--page-color);
+    color: var(--text-color);
+    border-color: var(--color-subtle-border);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-input.bp3-input::placeholder {
+    color: var(--light-text-color);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-input.bp3-input:focus {
+    background: var(--page-color);
+    border-color: var(--color-primary);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-controls .bp3-button,
+.bp3-dialog.full-results-modal .full-results-chat-access-mode .bp3-button,
+.bp3-dialog.full-results-modal .full-results-chat-tools-menu .bp3-button,
+.bp3-dialog.full-results-modal .full-results-chat-style-selector .bp3-button,
+.bp3-dialog.full-results-modal .full-results-chat-command-suggest .bp3-button,
+.bp3-dialog.full-results-modal .full-results-chat-model-selector .bp3-button {
+    color: var(--light-text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-controls .bp3-button:hover,
+.bp3-dialog.full-results-modal .full-results-chat-access-mode .bp3-button:hover,
+.bp3-dialog.full-results-modal .full-results-chat-tools-menu .bp3-button:hover,
+.bp3-dialog.full-results-modal .full-results-chat-style-selector .bp3-button:hover,
+.bp3-dialog.full-results-modal .full-results-chat-command-suggest .bp3-button:hover,
+.bp3-dialog.full-results-modal .full-results-chat-model-selector .bp3-button:hover {
+    color: var(--text-color);
+    background-color: var(--menu-hover-bg);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-send:not(.bp3-disabled) {
+    color: var(--on-accent);
+    background-color: var(--solid-primary-bg);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-send:not(.bp3-disabled):hover {
+    background-color: var(--color-primary-light);
+    color: var(--text-color);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-send.bp3-disabled,
+.bp3-dialog.full-results-modal .full-results-chat-send.bp3-disabled .bp3-icon {
+    color: var(--btn-disabled-text);
+}
+
+.bp3-dialog.full-results-modal .bp3-intent-primary .bp3-icon,
+.bp3-dialog.full-results-modal .bp3-intent-success .bp3-icon,
+.bp3-dialog.full-results-modal .full-results-chat-help-avatar .bp3-icon {
+    color: inherit;
+}
+
+/*
+ * Live AI 侧栏 overlay + 工具时间线 + 代码块等（roam-css-properties：仅 color / background / border-color / font-family|size）
+ * 版式（间距、flex、宽度、圆角等）由 Roam / Blueprint 负责，此处不覆盖。
+ */
+.full-results-overlay:not(.side-panel-mode) {
+    background-color: oklch(from var(--m-ink) l c h / 0.16);
+}
+
+.rm-dark-theme .full-results-overlay:not(.side-panel-mode) {
+    background-color: oklch(from var(--m-ink) l c h / 0.45);
+}
+
+.full-results-overlay .resize-handle-bar {
+    background-color: var(--color-subtle-border);
+}
+
+.full-results-overlay .side-panel-resize-handle:hover .resize-handle-bar {
+    background-color: var(--color-primary);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-tool-history {
+    background-color: var(--embed-bg);
+    border-color: var(--color-subtle-border);
+    color: var(--text-color);
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-tool-history {
+    background-color: var(--popover-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* usage-item：日夜都显式透明 + !important，压过插件默认浅色底；边框沿用细分隔 */
+.bp3-dialog.full-results-modal .full-results-chat-tool-usage-item {
+    background-color: transparent !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color);
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-tool-usage-item :is(p, li, span, div, strong, em, ol, ul) {
+    color: inherit !important;
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-intermediate-message,
+.bp3-dialog.full-results-modal .full-results-chat-tool-details,
+.bp3-dialog.full-results-modal .full-results-chat-tool-response {
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-intermediate-message,
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-tool-details,
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-tool-response {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-tool-name {
+    color: var(--color-primary);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-tool-name .bp3-icon {
+    color: inherit;
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-message-footer,
+.bp3-dialog.full-results-modal .full-results-chat-timestamp,
+.bp3-dialog.full-results-modal .full-results-chat-tokens {
+    color: var(--light-text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-text.streaming {
+    background-color: var(--embed-bg);
+    border-color: var(--color-subtle-border);
+}
+
+.bp3-dialog.full-results-modal .chat-code-block-wrapper {
+    background-color: var(--code-bg);
+    border-color: var(--color-subtle-border);
+}
+
+/* pre 常有默认白底（Blueprint），须与 --code-bg 一致；内层 code 透明以免叠两层 */
+.bp3-dialog.full-results-modal .chat-code-block-wrapper pre {
+    background-color: var(--code-bg) !important;
+    color: var(--text-color);
+    font-family: var(--code-font);
+    font-size: 0.875rem;
+}
+
+.bp3-dialog.full-results-modal .chat-code-block-wrapper pre code {
+    background-color: transparent !important;
+    color: var(--text-color);
+    font-family: var(--code-font);
+}
+
+.bp3-dialog.full-results-modal .chat-code-block-wrapper code {
+    color: var(--text-color);
+    font-family: var(--code-font);
+}
+
+.bp3-dialog.full-results-modal .chat-code-copy-button {
+    color: var(--text-color);
+    background-color: var(--embed-bg);
+    border-color: var(--color-subtle-border);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .chat-code-copy-button:hover {
+    color: var(--menu-hover-text);
+    background-color: var(--menu-hover-bg);
+    border-color: var(--color-subtle-border);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-text code:not(.language-markdown) {
+    background-color: var(--inline-code-bg);
+    color: var(--inline-code-color);
+    font-family: var(--code-font);
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-message.user .full-results-chat-text code:not(.language-markdown) {
+    background-color: oklch(from var(--on-accent) l c h / 0.16);
+    color: var(--on-accent);
+    font-family: var(--code-font);
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-message.user .full-results-chat-text a.rm-page-ref {
+    color: var(--on-accent);
+}
+
+.bp3-dialog.full-results-modal a.roam-block-ref-chat {
+    color: var(--m-page-ref);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-send.full-results-chat-stop {
+    color: var(--on-accent);
+    background-color: var(--solid-warn-bg);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-send.full-results-chat-stop:hover {
+    color: var(--on-accent);
+    background-color: var(--solid-warn-hover-bg);
+}
+
+/* Header：token 计数文字 */
+.bp3-dialog.full-results-modal .full-results-chat-context-tokens,
+.bp3-dialog.full-results-modal .full-results-chat-total-tokens {
+    color: var(--light-text-color);
+    font-family: var(--body-font);
+}
+
+/* chat-help：What's New / About 建议按钮（disabled 态也要可读） */
+.bp3-dialog.full-results-modal .full-results-chat-suggestions button.whats-new-unseen {
+    color: var(--color-primary);
+    background-color: var(--hover-primary-soft);
+    border-color: var(--color-primary);
+}
+
+.bp3-dialog.full-results-modal .full-results-chat-suggestions button.whats-new-unseen .bp3-icon {
+    color: inherit;
+}
+
+.bp3-dialog.full-results-modal .whats-new-badge {
+    background-color: var(--solid-warn-bg);
+    color: var(--on-accent);
+}
+
+/* 工具确认弹层：整体卡片 + 标题 + diff 表格 + 警告条 + 反馈输入 */
+.bp3-dialog.full-results-modal .full-results-chat-tool-confirmation {
+    background-color: var(--popover-bg);
+    border-color: var(--color-subtle-border);
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-tool-confirmation {
+    background-color: var(--popover-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-header {
+    color: var(--heading-h2-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-header .bp3-icon.bp3-intent-warning {
+    color: var(--m-warn);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-preview {
+    background-color: var(--embed-bg);
+    border-color: var(--color-subtle-border);
+    color: var(--text-color);
+}
+
+.rm-dark-theme .bp3-dialog.full-results-modal .tool-confirmation-preview {
+    background-color: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-diff-item {
+    background-color: transparent !important;
+    border-color: var(--color-subtle-border);
+    color: var(--text-color);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-diff-block-header {
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-diff-context,
+.bp3-dialog.full-results-modal .tool-confirmation-diff-location,
+.bp3-dialog.full-results-modal .tool-confirmation-diff-label {
+    color: var(--light-text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-diff-old {
+    background-color: oklch(from var(--m-highlight-red) l c h / 0.18);
+    color: var(--text-color);
+    font-family: var(--code-font);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-diff-arrow {
+    color: var(--light-text-color);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-diff-new {
+    background-color: oklch(from var(--m-checkbox-checked) l c h / 0.18);
+    color: var(--text-color);
+    font-family: var(--code-font);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-non-atomic-warning {
+    background-color: oklch(from var(--m-warn) l c h / 0.10);
+    border-color: oklch(from var(--m-warn) l c h / 0.30);
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-non-atomic-warning .bp3-icon {
+    color: inherit;
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-input {
+    background-color: var(--page-color);
+    border-color: var(--color-subtle-border);
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-dialog.full-results-modal .tool-confirmation-input::placeholder {
+    color: var(--light-text-color);
+}
+
+/* brackets 在夜间用户气泡里也应为缟色（原规则只覆盖 rm-page-ref） */
+.rm-dark-theme .bp3-dialog.full-results-modal .full-results-chat-message.user .rm-page-ref__brackets {
+    color: var(--on-accent);
+}
+
+/* Live AI 命令菜单 (str-aicommands-menu)：不透明背景与可读文字 */
+.bp3-menu.str-aicommands-menu,
+.bp3-popover-content:has(.bp3-menu.str-aicommands-menu) {
+    background: var(--page-color) !important;
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-menu.str-aicommands-menu .aicommands-topbar,
+.bp3-menu.str-aicommands-menu .aicommands-topbar>div:first-child {
+    color: var(--title-display-color);
+    font-family: var(--heading-font);
+}
+
+.bp3-menu.str-aicommands-menu .laia-topbar-icons .bp3-icon,
+.bp3-menu.str-aicommands-menu .aicommands-topbar .bp3-icon {
+    color: var(--light-text-color);
+}
+
+.bp3-menu.str-aicommands-menu .laia-topbar-icons .bp3-icon:hover,
+.bp3-menu.str-aicommands-menu .aicommands-topbar .bp3-icon:hover {
+    color: var(--color-primary);
+}
+
+.bp3-menu.str-aicommands-menu .menu-hint,
+.bp3-menu.str-aicommands-menu .bp3-menu-header.menu-hint,
+.bp3-menu.str-aicommands-menu .bp3-menu-header.menu-hint .bp3-heading,
+.bp3-menu.str-aicommands-menu .bp3-menu-header.menu-hint h6 {
+    color: var(--light-text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-menu.str-aicommands-menu .bp3-menu-header.menu-hint b {
+    color: var(--text-color);
+}
+
+.bp3-menu.str-aicommands-menu .aicommands-context,
+.bp3-menu.str-aicommands-menu .aicommands-context strong,
+.bp3-menu.str-aicommands-menu .aicommands-context label,
+.bp3-menu.str-aicommands-menu .aicommands-style,
+.bp3-menu.str-aicommands-menu .aicommands-style .bp3-html-select {
+    color: var(--text-color);
+    font-family: var(--body-font);
+}
+
+.bp3-menu.str-aicommands-menu .bp3-control.bp3-checkbox {
+    color: var(--text-color);
+}
+
+.bp3-menu.str-aicommands-menu .bp3-control-indicator {
+    border-color: var(--color-subtle-border);
+    background-color: var(--embed-bg);
+}
+
+.bp3-menu.str-aicommands-menu .bp3-control input:checked~.bp3-control-indicator {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.bp3-menu.str-aicommands-menu .str-aicommands-input .bp3-input,
+.bp3-menu.str-aicommands-menu .bp3-input-group.str-aicommands-input .bp3-input {
+    background: var(--page-color) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-subtle-border);
+    font-family: var(--body-font);
+}
+
+.bp3-menu.str-aicommands-menu .str-aicommands-input .bp3-input::placeholder,
+.bp3-menu.str-aicommands-menu .bp3-input-group.str-aicommands-input .bp3-input::placeholder {
+    color: var(--light-text-color);
+}
+
+.bp3-menu.str-aicommands-menu .str-aicommands-input .bp3-icon,
+.bp3-menu.str-aicommands-menu .bp3-input-group.str-aicommands-input .bp3-input-left-container .bp3-icon {
+    color: var(--light-text-color);
+}
+
+.bp3-menu.str-aicommands-menu .bp3-html-select select,
+.bp3-menu.str-aicommands-menu .bp3-html-select .bp3-icon {
+    color: var(--text-color);
+    background-color: var(--embed-bg);
+    border-color: var(--color-subtle-border);
+}
+
+.bp3-menu.str-aicommands-menu .bp3-input-action .bp3-html-select select {
+    color: var(--light-text-color);
+}
+
+.bp3-menu.str-aicommands-menu .bp3-input-action .bp3-html-select .bp3-icon {
+    color: var(--light-text-color);
+}
+
+/* ---------- 设置面板 / 扩展市场：根因③（面板容器自身带色，需逐层覆盖） ---------- */
+.rm-settings .rm-settings-panel .rm-settings-panel__description {
+    color: var(--light-text-color);
+    font-family: var(--body-font) !important;
+}
+
+.rm-settings,
+.rm-settings-panel__section,
+.rm-settings-panel__section h4,
+.rm-settings-panel__contents {
+    font-family: var(--body-font) !important;
+}
+
+/* 注意（实测 2026-09，现状即设计）：本组把 h1–h6 统一为 H2 色。真实设置弹窗挂在 body 下（不在 .roam-app 内），
+   本组权重生效 → 面板内各层级标题都呈 H2 色；若同一结构出现在 .roam-app 内，则第 4 章排版规则
+   （权重 (0,5,0) + !important）更高，会把 h1/h3 分别改回 H1/H3 色（h4–h6 仍为本组的 H2 色）。改色前请先实测 */
+.rm-settings .rm-settings-panel__section h1,
+.rm-settings .rm-settings-panel__section h2,
+.rm-settings .rm-settings-panel h3,
+.rm-settings .rm-settings-panel__section h4,
+.rm-settings .rm-settings-panel__section h5,
+.rm-settings .rm-settings-panel__section h6 {
+    color: var(--heading-h2-color) !important;
+}
+
+.rm-settings input[type="text"] {
+    background-color: var(--embed-bg);
+}
+
+.rm-extensions-installed__header,
+.rm-extension-installed__name {
+    color: var(--text-color);
+}
+
+.rm-extensions-marketplace .rm-extensions-marketplace-search,
+.rm-extensions-marketplace .rm-extensions-marketplace-details {
+    background-color: var(--bg-color);
+}
+
+.rm-extensions-marketplace .rm-extensions-marketplace-search__settings input {
+    background-color: var(--page-color);
+    border-color: var(--color-subtle-border);
+}
+
+/* 日间模式：扩展市场弹窗内全部改为深色字，避免白字白底 */
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extensions-marketplace {
+    background-color: var(--page-color) !important;
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .bp3-dialog-header,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .bp3-dialog-header .bp3-heading,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .bp3-dialog-close-button,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .bp3-dialog-close-button .bp3-icon {
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .bp3-dialog-close-button:hover {
+    color: var(--text-color) !important;
+    background-color: var(--sidebar-hover-bg) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extensions-marketplace-search,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extensions-marketplace-details {
+    background-color: var(--page-color) !important;
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extensions-marketplace-search__settings input {
+    background-color: var(--embed-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extensions-marketplace-search__settings input::placeholder {
+    color: var(--light-text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extensions-marketplace-search__settings>div {
+    color: var(--light-text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extensions-marketplace-search__settings .bp3-button.bp3-minimal,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extensions-marketplace-search__settings .bp3-button .bp3-icon {
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-small__name {
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-small__author,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-small__downloads,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-small__desc {
+    color: var(--light-text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-small:hover .rm-extension-small__name {
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-small .bp3-tag.bp3-intent-primary {
+    background-color: var(--color-primary) !important;
+    color: var(--on-accent) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__name {
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__stats dt {
+    color: var(--light-text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__stats dd {
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__stats a {
+    color: var(--reference-title-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__desc,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__downloads {
+    color: var(--light-text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__readme,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-depot-readme-wrapper,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__readme p,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__readme li,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__readme h1,
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__readme h2 {
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__controls .bp3-button.bp3-intent-primary {
+    background-color: var(--color-primary) !important;
+    color: var(--on-accent) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog .rm-extension-full__controls .bp3-button.bp3-intent-primary:hover {
+    background-color: var(--color-primary-light) !important;
+    color: var(--text-color) !important;
+}
+
+html:not(.rm-dark-theme) .bp3-dialog.rm-extensions-marketplace-dialog hr {
+    border-color: var(--color-subtle-border) !important;
+}
+
+.rm-settings .rm-settings-panel .rm-select-wrapper {
+    background-color: var(--embed-bg);
+    border-color: var(--color-subtle-border);
+    color: var(--text-color);
+}
+
+.rm-settings .rm-settings-panel .rm-select-wrapper .bp3-button,
+.rm-settings .rm-settings-panel .rm-select-wrapper .bp3-popover-target .bp3-button {
+    background-color: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+.rm-settings .rm-settings-panel .rm-select-wrapper .bp3-button:hover {
+    background-color: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-tabs.rm-settings-tabs,
+.bp3-tabs.rm-settings-tabs .bp3-tab-list,
+.bp3-tabs.rm-settings-tabs .bp3-tab-panel,
+.rm-settings-panel,
+.rm-settings-panel__contents {
+    background: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-tabs.rm-settings-tabs .bp3-tab-list {
+    border-color: var(--color-subtle-border) !important;
+}
+
+.rm-settings-heading,
+.rm-extension-settings-heading {
+    color: var(--heading-h1-color) !important;
+    font-family: var(--heading-font) !important;
+}
+
+.bp3-tab.rm-settings__tab {
+    background: transparent !important;
+    color: var(--text-color) !important;
+    font-family: var(--body-font) !important;
+}
+
+.bp3-dialog.rm-modal-dialog--settings .bp3-tab.rm-settings__tab,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .bp3-tab.rm-settings__tab {
+    font-family: var(--body-font) !important;
+}
+
+.bp3-tab.rm-settings__tab:hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-tab.rm-settings__tab[aria-selected="true"],
+body:not(.rm-dark-theme) .rm-settings--desktop .rm-settings__tab:not(.rm-settings__panel-wrapper)[aria-selected="true"] {
+    background: var(--color-primary-light) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-tab-panel.rm-settings__panel-wrapper,
+.rm-settings-panel,
+.rm-settings-panel__contents,
+.rm-settings-panel__contents .rm-extensions-settings {
+    background: var(--page-color) !important;
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel__contents .rm-extensions-settings .rm-settings-panel__section h4,
+.rm-settings-panel__contents .rm-extensions-settings .rm-settings-panel__description {
+    color: var(--heading-h2-color) !important;
+}
+
+.rm-settings-panel__contents .rm-extensions-settings .rm-settings-panel__description,
+.rm-settings-panel__contents .rm-extensions-installed__header,
+.rm-settings-panel__contents .rm-extension-installed__name {
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel__contents .rm-extension-installed__desc {
+    color: var(--light-text-color) !important;
+}
+
+.rm-settings-panel__contents .rm-extensions-settings .bp3-button.bp3-intent-primary {
+    background: var(--solid-primary-bg) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--on-accent) !important;
+}
+
+.rm-settings-panel__contents .rm-extensions-settings .bp3-button.bp3-intent-primary:hover {
+    background: var(--color-primary-light) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel__contents .rm-extensions-settings .bp3-button.bp3-minimal,
+.rm-settings-panel__contents .rm-extension-installed .bp3-button.bp3-minimal {
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel__contents .rm-extensions-settings .bp3-button.bp3-minimal:hover,
+.rm-settings-panel__contents .rm-extension-installed .bp3-button.bp3-minimal:hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+/* 右侧内容区任意 section 文字兜底（含 User/Sharing/Account 等非 panel-config 页） */
+.rm-settings-panel__contents .rm-settings-panel__section h4,
+.rm-settings-panel__contents .rm-settings-panel__section .rm-settings-panel__description {
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel__contents .rm-settings-panel__section h4 {
+    color: var(--heading-h2-color) !important;
+}
+
+.rm-settings-panel__panel-config {
+    background: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+/* 插件设置页（panel-config）实测 2026-09：h3 = 正文色、h4 = H2 色、描述 = 正文色（下方 h4 规则后写、同权重胜出） */
+.rm-settings-panel__panel-config .rm-settings-panel__section h4,
+.rm-settings-panel__panel-config .rm-settings-panel__section h3,
+.rm-settings-panel__panel-config .rm-settings-panel__section .rm-settings-panel__description,
+.rm-settings-panel__panel-config .rm-settings-panel__description {
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel__panel-config .rm-settings-panel__section h4 {
+    color: var(--heading-h2-color) !important;
+}
+
+/* 第三方插件设置页：描述内 span/br 不单独设色，链接用主色 */
+.rm-settings-panel__panel-config .rm-settings-panel__description span,
+.rm-settings-panel__panel-config .rm-settings-panel__description a {
+    color: inherit !important;
+}
+
+.rm-settings-panel__panel-config .rm-settings-panel__description a {
+    color: var(--color-primary) !important;
+}
+
+.rm-settings-panel__panel-config .rm-settings-panel__description strong {
+    color: var(--heading-h2-color) !important;
+}
+
+/* 插件设置：输入框（含 class=rm-settings-panel__value 的 input） */
+.rm-settings-panel__panel-config input.rm-settings-panel__value,
+.rm-settings-panel__panel-config .rm-settings-panel__section input[type="text"],
+.rm-settings-panel__panel-config .rm-settings-panel__section input[type="password"] {
+    background-color: var(--embed-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel__panel-config input::placeholder {
+    color: var(--light-text-color) !important;
+}
+
+/* 插件设置：下拉按钮（Orange / topRight / gemini-3... 等文字可见） */
+.rm-settings-panel__panel-config .rm-settings__permissions-button,
+.rm-settings-panel__panel-config .bp3-button.bp3-minimal.rm-settings__permissions-button {
+    background: var(--embed-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+.rm-settings-panel__panel-config .rm-settings__permissions-button:hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-primary) !important;
+}
+
+/* panel-config 内任意子元素文字兜底（第三方插件未知结构） */
+.rm-settings-panel__panel-config .rm-settings__permissions-button .bp3-button-text,
+.rm-settings-panel__panel-config .rm-settings__permissions-button .bp3-icon,
+.rm-settings-panel__panel-config .rm-settings-panel__section {
+    color: var(--text-color) !important;
+}
+
+/* Section 标题与描述 */
+.rm-settings-panel__section h4,
+.rm-settings-panel__section h3,
+.rm-settings-panel__section .rm-settings-panel__section h4 {
+    color: var(--heading-h2-color) !important;
+}
+
+/* 注意（实测 2026-09）：本行在设置面板内不生效——h3 已被上方 "\.rm-settings .rm-settings-panel__section h*"
+   组以更高权重接管为 H2 色。保留不删：作为缺少 .rm-settings 包裹时的兜底 */
+.rm-settings-panel__section h3 {
+    color: var(--heading-h1-color) !important;
+}
+
+/* 注意（实测 2026-09）：本行想把描述文字设为浅灰，但被两处更高权重规则先接管——
+   __contents 语境：(0,3,0) 规则设为 --text-color；panel-config 语境：(0,3,0) 规则设为 --text-color。
+   实测结果：这两处语境描述文字 = 正文色，仅其它语境的描述 = 浅灰（--m-text-muted）。勿按本行直觉改色 */
+.rm-settings-panel__description,
+.rm-settings-panel__section .rm-settings-panel__description {
+    color: var(--light-text-color) !important;
+}
+
+/* Workbench settings table（日间）：修正 th/td 被继承成白字的问题 */
+body:not(.rm-dark-theme) .rm-settings-panel table.workbench-settings th {
+    color: var(--heading-h2-color) !important;
+    background-color: transparent !important;
+}
+
+body:not(.rm-dark-theme) .rm-settings-panel table.workbench-settings td {
+    color: var(--text-color) !important;
+    background-color: transparent !important;
+}
+
+/* 输入框、下拉、按钮（面板内统一） */
+.rm-settings-panel .bp3-input,
+.rm-settings-panel input[type="text"],
+.rm-settings-panel input[type="password"] {
+    background-color: var(--page-color) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+.rm-settings-panel .bp3-input::placeholder,
+.rm-settings-panel input::placeholder {
+    color: var(--light-text-color) !important;
+}
+
+.rm-settings-panel .bp3-button.bp3-minimal {
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel .bp3-button.bp3-minimal:hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel .bp3-button.bp3-intent-primary {
+    background: var(--solid-primary-bg) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--on-accent) !important;
+}
+
+.rm-settings-panel .bp3-button.bp3-intent-primary:hover {
+    background: var(--color-primary-light) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel .bp3-button.bp3-intent-warning {
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel .bp3-button.bp3-intent-danger {
+    color: var(--on-accent) !important;
+}
+
+/* Switch / Radio 控件：与主题一致 */
+.rm-settings-panel .bp3-control-indicator {
+    background-color: var(--embed-bg) !important;
+}
+
+.rm-settings-panel .bp3-control input:checked~.bp3-control-indicator {
+    background-color: var(--checkbox-checked-color) !important;
+    border-color: var(--checkbox-checked-color) !important;
+}
+
+.rm-settings-panel .bp3-control:hover .bp3-control-indicator {
+    border-color: var(--color-primary) !important;
+}
+
+.rm-settings-panel .bp3-radio .bp3-control-indicator::before {
+    background-color: var(--text-color) !important;
+}
+
+.rm-settings-panel .bp3-radio input:checked~.bp3-control-indicator::before {
+    background-color: var(--page-color) !important;
+}
+
+/* Hotkeys 区域 */
+.rm-hotkeys-action,
+.rm-hotkeys-group__header {
+    color: var(--text-color) !important;
+}
+
+.rm-hotkeys-hotkey__part.bp3-tag {
+    background: var(--embed-bg) !important;
+    color: var(--text-color) !important;
+}
+
+/* Depot readme 正文：可读性 */
+.rm-settings-panel__section .rm-depot-readme-wrapper h1 {
+    color: var(--heading-h1-color) !important;
+}
+
+.rm-settings-panel__section .rm-depot-readme-wrapper h2 {
+    color: var(--heading-h2-color) !important;
+}
+
+.rm-settings-panel__section .rm-depot-readme-wrapper h3 {
+    color: var(--heading-h3-color) !important;
+}
+
+.rm-settings-panel__section .rm-depot-readme-wrapper p,
+.rm-settings-panel__section .rm-depot-readme-wrapper li,
+.rm-settings-panel__section .rm-depot-readme-wrapper span {
+    color: var(--text-color) !important;
+}
+
+.rm-settings-panel__section .rm-depot-readme-wrapper a {
+    color: var(--color-primary) !important;
+}
+
+.rm-settings-panel__section .rm-depot-readme-wrapper strong {
+    color: var(--heading-h2-color) !important;
+}
+
+/* 包裹 Settings 的 Dialog（若有）：背景与主页面一致，字体与主题一致；overlay 内弹窗需更高优先级 */
+.bp3-dialog:has(.rm-settings-tabs),
+.bp3-dialog.rm-modal-dialog--settings,
+body .bp3-overlay .bp3-dialog:has(.rm-settings-tabs),
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings {
+    background: var(--page-color) !important;
+    color: var(--text-color) !important;
+    font-family: var(--body-font) !important;
+    font-size: var(--font-size) !important;
+}
+
+.bp3-dialog:has(.rm-settings-tabs) .bp3-dialog-body,
+.bp3-dialog.rm-modal-dialog--settings .bp3-dialog-body,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .bp3-dialog-body {
+    font-family: var(--body-font) !important;
+    font-size: inherit;
+}
+
+.bp3-dialog:has(.rm-settings-tabs) .rm-settings,
+.bp3-dialog:has(.rm-settings-tabs) .rm-settings-panel,
+.bp3-dialog:has(.rm-settings-tabs) .rm-settings-panel__contents,
+.bp3-dialog:has(.rm-settings-tabs) .bp3-tabs.rm-settings-tabs,
+.bp3-dialog:has(.rm-settings-tabs) .bp3-tab-list,
+.bp3-dialog:has(.rm-settings-tabs) .bp3-tab-panel,
+.bp3-dialog.rm-modal-dialog--settings .rm-settings,
+.bp3-dialog.rm-modal-dialog--settings .rm-settings-panel,
+.bp3-dialog.rm-modal-dialog--settings .rm-settings-panel__contents,
+.bp3-dialog.rm-modal-dialog--settings .bp3-tabs.rm-settings-tabs,
+.bp3-dialog.rm-modal-dialog--settings .bp3-tab-list,
+.bp3-dialog.rm-modal-dialog--settings .bp3-tab-panel,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .rm-settings,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .rm-settings-panel,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .rm-settings-panel__contents,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .bp3-tabs,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .bp3-tab-list,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .bp3-tab-panel {
+    font-family: var(--body-font) !important;
+    font-size: inherit;
+}
+
+.bp3-dialog.rm-modal-dialog--settings .rm-settings-heading,
+.bp3-dialog.rm-modal-dialog--settings .rm-extension-settings-heading,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .rm-settings-heading,
+body .bp3-overlay .bp3-dialog.rm-modal-dialog--settings .rm-extension-settings-heading {
+    font-family: var(--heading-font) !important;
+}
+
+.bp3-dialog:has(.rm-settings-tabs) .bp3-dialog-header {
+    background: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog:has(.rm-settings-tabs) .bp3-dialog-close-button {
+    color: var(--text-color) !important;
+}
+
+.bp3-dialog:has(.rm-settings-tabs) .bp3-dialog-close-button:hover {
+    color: var(--text-color) !important;
+    background: var(--sidebar-hover-bg) !important;
+}
+
+/* ---------- 日期选择器：根因④（react-day-picker 的 DayPicker-* 类 + Blueprint 默认色） ---------- */
+.bp3-datepicker {
+    background-color: var(--page-color) !important;
+}
+
+.DayPicker-Caption {
+    background-color: transparent !important;
+}
+
+.bp3-datepicker-caption select {
+    color: var(--text-color) !important;
+    font-family: var(--heading-font) !important;
+}
+
+.bp3-datepicker-caption .bp3-icon,
+.DayPicker-NavButton {
+    color: var(--color-primary) !important;
+}
+
+.DayPicker-NavButton:hover {
+    background-color: var(--color-primary-light) !important;
+}
+
+.DayPicker-Weekday {
+    color: var(--light-text-color) !important;
+    font-size: 0.85rem;
+}
+
+.DayPicker-Day {
+    color: var(--text-color) !important;
+    font-family: var(--code-font) !important;
+}
+
+.DayPicker-Day .bp3-datepicker-day-wrapper {
+    color: inherit !important;
+}
+
+.DayPicker-Day:hover {
+    background-color: var(--color-primary-light) !important;
+    color: var(--color-primary) !important;
+}
+
+.DayPicker-Day--today {
+    color: var(--datepicker-today-text) !important;
+}
+
+.DayPicker-Day--selected,
+.DayPicker-Day--selected:hover {
+    background-color: var(--solid-primary-bg) !important;
+    color: var(--datepicker-day-selected-text) !important;
+}
+
+/* ---------- 自动补全：根因①④（Roam 内联 rgb 选中色 + 默认白底） ---------- */
+.rm-autocomplete__results {
+    background-color: var(--autocomplete-results-bg);
+    color: var(--text-color);
+}
+
+/* "Search for a Page" 等提示行：覆盖 site.css .rm-new-item (#0D8050)，确保与背景对比日夜间皆可读 */
+.rm-autocomplete__results .rm-autocomplete-result,
+.rm-autocomplete__results .rm-autocomplete-result.rm-new-item,
+.rm-autocomplete__results .rm-autocomplete-result .rm-new-item {
+    color: var(--text-color) !important;
+}
+
+/* dont-unfocus-block：日夜间背景/文字色适配（覆盖默认白底） */
+.rm-autocomplete__results .dont-unfocus-block {
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+.rm-autocomplete__results .dont-unfocus-block:hover {
+    background-color: var(--autocomplete-row-hover-bg);
+    color: var(--autocomplete-row-hover-text);
+}
+
+/* 选中行（Roam 内联 rgb(213,218,223)）统一为主题色 */
+.rm-autocomplete__results .dont-unfocus-block[style*="background-color: rgb(213, 218, 223)"],
+.rm-autocomplete__results .dont-unfocus-block[style*="background-color: rgb(213, 218, 223)"]:hover {
+    background-color: var(--autocomplete-row-hover-bg) !important;
+    color: var(--autocomplete-row-hover-text) !important;
+}
+
+/* dont-focus-block：夜间模式背景适配为主题色 */
+body.rm-dark-theme .roam-app .dont-focus-block,
+body.rm-dark-theme .dont-focus-block {
+    background-color: var(--m-surface) !important;
+    color: var(--text-color) !important;
+}
+
+/* rm-aliases 区域：Aliases 标题与按钮文字颜色与日夜间统一 */
+.rm-autocomplete__results .rm-aliases {
+    background-color: transparent;
+    border-color: var(--color-subtle-border);
+    color: var(--text-color);
+}
+
+.rm-autocomplete__results .rm-aliases .sub-title {
+    color: var(--light-text-color);
+}
+
+.rm-autocomplete__results .rm-aliases .bp3-button,
+.rm-autocomplete__results .rm-aliases .bp3-button .bp3-button-text {
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+.rm-autocomplete__results .rm-aliases .bp3-button:hover,
+.rm-autocomplete__results .rm-aliases .bp3-button:hover .bp3-button-text {
+    background-color: var(--autocomplete-row-hover-bg);
+    color: var(--autocomplete-row-hover-text);
+}
+
+.rm-autocomplete__results .rm-aliases .result-highlight {
+    background-color: var(--autocomplete-match-bg);
+    color: var(--color-primary);
+}
+
+.rm-autocomplete__results .rm-aliases .bp3-icon {
+    color: var(--light-text-color);
+}
+
+.rm-autocomplete__results .rm-aliases .bp3-button:hover .bp3-icon {
+    color: var(--autocomplete-row-hover-text);
+}
+
+/* 夜间：照搬 system .bp3-dark .rm-autocomplete__results，颜色换为 roam 变量 */
+body.rm-dark-theme .rm-autocomplete__results {
+    background: var(--page-color);
+    color: var(--text-color);
+}
+
+body.rm-dark-theme .rm-autocomplete__results .rm-autocomplete-result,
+body.rm-dark-theme .rm-autocomplete__results .rm-autocomplete-result.rm-new-item,
+body.rm-dark-theme .rm-autocomplete__results .rm-autocomplete-result .rm-new-item {
+    color: var(--text-color) !important;
+}
+
+/* "Recent" 等分组标题：覆盖 inline rgb(206,217,224)，确保与背景对比日夜间皆可读 */
+.rm-autocomplete__results div[style*="color: rgb(206, 217, 224)"],
+.roam-app .bp3-overlay div[style*="color: rgb(206, 217, 224)"] {
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .rm-autocomplete__results div[style*="color: rgb(206, 217, 224)"],
+body.rm-dark-theme .roam-app .bp3-overlay div[style*="color: rgb(206, 217, 224)"] {
+    color: var(--text-color) !important;
+}
+
+/* ========================================================= */
+/* 14. Dark Mode (Merged Overrides)                          */
+/* 本章定位（2026-09）：夜间配色规则的唯一出处。第 2/4/11 章里与本章重复的夜间规则已删除（见各章删除登记）。
+   本章保留两类：① 夜间专属选择器（与日间互斥，别处不覆盖）；② 权重压制型兜底——标注"勿删"的，实测删掉会变观感。
+   已删登记（本批 14 条，判定标准：与第 13 章"日夜通用"规则选择器完全覆盖 + 声明逐字相同 + 实测计算值零变化）：
+   · 弹层 .bp3-menu 底色；· settings 容器组 + 标题 + 页签常态/hover/选中（共 5 条）；
+   · 扩展列表：__contents .rm-extensions-settings 底色、__desc、intent-primary 按钮、minimal 按钮；
+   · panel-config 兜底组（permissions 按钮文字/图标 + contents 内 h4/描述）；
+   · 设置弹窗本体 / header / close-button（3 条）。存活规则：第 13 章对应同值规则 */
+/* 已比对 system.css：本块为 roam 夜间变量/选择器（.rm-dark-theme），system 用 .bp3-dark，无重复 */
+/* ========================================================= */
+
+body.rm-dark-theme .roam-app a:not(.rm-alias--page):not(.rm-alias--block),
+body.rm-dark-theme .roam-app .rm-alias--external {
+    color: var(--m-link) !important;
+}
+
+body.rm-dark-theme .roam-app a:not(.rm-alias--page):not(.rm-alias--block):hover,
+body.rm-dark-theme .roam-app .rm-alias--external:hover {
+    color: var(--m-link-hover, var(--m-link)) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-page-ref--link,
+body.rm-dark-theme .roam-app a.rm-alias--page,
+body.rm-dark-theme .roam-app a.rm-alias--block {
+    color: var(--m-page-ref) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-page-ref--link:hover,
+body.rm-dark-theme .roam-app a.rm-alias--page:hover,
+body.rm-dark-theme .roam-app a.rm-alias--block:hover {
+    color: var(--m-page-ref-hover) !important;
+}
+
+/* 仅标题块自身内容区，不作用到子块（与日间一致） */
+body.rm-dark-theme .roam-app .roam-block-container:is(.rm-level1, .rm-level2, .rm-level3, .rm-heading-level-1, .rm-heading-level-2, .rm-heading-level-3)>.rm-block-main,
+body.rm-dark-theme .roam-app .roam-block-container.rm-level1>.rm-block-main :is(.rm-block-main, .rm-block__self, .rm-block__input, .rm-block-text),
+body.rm-dark-theme .roam-app .roam-block-container.rm-heading-level-1>.rm-block-main :is(.rm-block-main, .rm-block__self, .rm-block__input, .rm-block-text),
+body.rm-dark-theme .roam-app .roam-block-container.rm-level2>.rm-block-main :is(.rm-block-main, .rm-block__input, .rm-block-text),
+body.rm-dark-theme .roam-app .roam-block-container.rm-heading-level-2>.rm-block-main :is(.rm-block-main, .rm-block__self, .rm-block__input, .rm-block-text),
+body.rm-dark-theme .roam-app .roam-block-container.rm-level3>.rm-block-main :is(.rm-block-main, .rm-block__input, .rm-block-text),
+body.rm-dark-theme .roam-app .roam-block-container.rm-heading-level-3>.rm-block-main :is(.rm-block-main, .rm-block__self, .rm-block__input, .rm-block-text),
+body.rm-dark-theme .roam-app .roam-block-container.rm-heading-level-1>.rm-block-main [style*="background"],
+body.rm-dark-theme .roam-app .roam-block-container.rm-heading-level-2>.rm-block-main [style*="background"],
+body.rm-dark-theme .roam-app .roam-block-container.rm-heading-level-3>.rm-block-main [style*="background"] {
+    background: transparent !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-warning,
+body.rm-dark-theme .roam-app .roam-block-container[data-page-links*="roam/js"] .rm-code-warning,
+body.rm-dark-theme .roam-app .bp3-card {
+    background-color: var(--page-color) !important;
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-warning .CodeMirror,
+body.rm-dark-theme .roam-app .rm-code-warning pre,
+body.rm-dark-theme .roam-app .rm-code-warning code,
+body.rm-dark-theme .roam-app .rm-code-warning textarea {
+    background-color: var(--code-warning-code-bg) !important;
+    color: var(--code-warning-text) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-warning .bp3-button {
+    background-color: var(--code-warning-btn-bg) !important;
+    color: var(--code-warning-text) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-code-warning .bp3-button:hover {
+    background-color: var(--code-warning-btn-hover-bg) !important;
+}
+
+body.rm-dark-theme .roam-app :is(.bp3-popover .bp3-popover-content, .bp3-popover2 .bp3-popover2-content) {
+    background: var(--page-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* 勿删（实测 2026-09）：看似与第 13 章 ".bp3-menu-item { color: var(--text-color) !important }" 重复，
+   但本行权重更高——删掉后搜索菜单里带学术标签的项会从正文色变回标签色（#48C0A3 等）。
+   若要统一，请先决定"夜间菜单里的标签是否着色"再动 */
+body.rm-dark-theme .roam-app :is(.bp3-popover-content, .bp3-popover .bp3-popover-content) .bp3-menu-item {
+    color: var(--text-color) !important;
+}
+
+/* 勿删（实测 2026-09）：删掉后夜间菜单选中/悬停项的文字色会从 --menu-hover-text(#E9F1F6)
+   变为 --text-color(#F1F5F7)——第 2 章 body.rm-dark-theme .roam-app .bp3-menu-item 的权重会接替 */
+body.rm-dark-theme .roam-app .bp3-menu.rm-graph-dropdown .bp3-menu-item.setting:hover,
+body.rm-dark-theme .roam-app .bp3-menu.rm-graph-dropdown .bp3-menu-item.setting.bp3-active,
+body.rm-dark-theme .roam-app :is(.bp3-popover-content, .bp3-popover .bp3-popover-content) .bp3-menu-item:hover,
+body.rm-dark-theme .roam-app :is(.bp3-popover-content, .bp3-popover .bp3-popover-content) .bp3-menu-item.bp3-active {
+    background-color: var(--menu-hover-bg) !important;
+    color: var(--menu-hover-text) !important;
+}
+
+body.rm-dark-theme .roam-app :is(.bp3-popover-content, .bp3-popover .bp3-popover-content) .bp3-menu-item .bp3-icon {
+    color: var(--light-text-color) !important;
+}
+
+body.rm-dark-theme .roam-app :is(.bp3-popover-content, .bp3-popover .bp3-popover-content) .bp3-menu-item:hover .bp3-icon,
+body.rm-dark-theme .roam-app :is(.bp3-popover-content, .bp3-popover .bp3-popover-content) .bp3-menu-item.bp3-active .bp3-icon {
+    color: var(--menu-hover-text) !important;
+}
+
+/* 覆盖 Blueprint 内联 fill="#8A9BA8" 的 SVG 图标 */
+body.rm-dark-theme .roam-app :is(.bp3-popover-content, .bp3-popover .bp3-popover-content) .bp3-icon svg {
+    fill: currentColor !important;
+}
+
+body.rm-dark-theme .roam-app .bp3-popover-content .bp3-menu-item.bp3-intent-primary {
+    color: var(--on-accent) !important;
+}
+
+/* 夜间：全应用内无 intent 的默认按钮与主题一致（不依赖 .bp3-dark） */
+body.rm-dark-theme .roam-app .bp3-button:not([class*="bp3-intent-"]) {
+    background: var(--embed-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+body.rm-dark-theme .roam-app .bp3-button.bp3-minimal:not([class*="bp3-intent-"]) {
+    background: transparent !important;
+}
+
+body.rm-dark-theme .roam-app .bp3-button:not([class*="bp3-intent-"]):hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+/* 夜间：对齐工具栏 .flex-h-box 内按钮（覆盖内联白底/浅边框） */
+body.rm-dark-theme .roam-app .flex-h-box button {
+    background-color: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+body.rm-dark-theme .roam-app .flex-h-box button:hover {
+    background-color: var(--reference-item-hover-bg) !important;
+}
+
+body.rm-dark-theme .roam-app .flex-h-box button .bp3-icon-standard {
+    color: var(--light-text-color) !important;
+}
+
+body.rm-dark-theme .roam-app .bp3-popover-arrow-fill {
+    fill: var(--page-color) !important;
+}
+
+body .roam-app .rm-roam-css--inactive {
+    background-color: var(--danger-bg) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-settings--desktop .rm-settings__tab:not(.rm-settings__panel-wrapper)[aria-selected="true"] {
+    background: var(--color-primary-light) !important;
+    color: var(--text-color) !important;
+}
+
+/* ========== Settings 面板 - 夜间模式强制：本批已删 5 条与第 13 章重复者，保留下方纵向页签兜底 ========== */
+
+body.rm-dark-theme .roam-app .bp3-tabs.bp3-vertical > .bp3-tab-list .bp3-tab {
+    color: var(--text-color) !important;
+    background: transparent !important;
+}
+
+body.rm-dark-theme .roam-app .bp3-tabs.bp3-vertical > .bp3-tab-list .bp3-tab:hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+/* 夜间：文本版式补强，覆盖插件设置页中黑灰字体 */
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-tab-copy,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-tab-copy.text-lg,
+body.rm-dark-theme .bp3-dialog .bp3-tab-copy,
+body.rm-dark-theme .bp3-dialog .bp3-tab-copy.text-lg,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-tab-copy.text-neutral-dark,
+body.rm-dark-theme .bp3-dialog .bp3-tab-copy.text-neutral-dark,
+body.rm-dark-theme .roam-app .bp3-tab-copy,
+body.rm-dark-theme .bp3-tab-copy,
+body.rm-dark-theme .roam-app .bp3-tab-list .bp3-tab-copy,
+body.rm-dark-theme .bp3-tab-list .bp3-tab-copy,
+body.rm-dark-theme .roam-app .bp3-tab-list .bp3-tab-copy.text-neutral-dark,
+body.rm-dark-theme .bp3-tab-list .bp3-tab-copy.text-neutral-dark,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-tab,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-tab-panel,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-dialog-body,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-label,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-control,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-input,
+body.rm-dark-theme .bp3-dialog .bp3-input,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-input::placeholder,
+body.rm-dark-theme .bp3-dialog .bp3-input::placeholder,
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-menu-item,
+body.rm-dark-theme .bp3-dialog .bp3-menu-item {
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .roam-app .bp3-dialog .bp3-input::placeholder,
+body.rm-dark-theme .bp3-dialog .bp3-input::placeholder {
+    color: var(--light-text-color) !important;
+}
+
+/* 夜间：右侧内容区与 Roam Depot 扩展列表 */
+
+body.rm-dark-theme .roam-app .rm-settings-panel__contents .rm-extensions-settings .rm-settings-panel__section h4,
+body.rm-dark-theme .roam-app .rm-settings-panel__contents .rm-extensions-settings .rm-settings-panel__description,
+body.rm-dark-theme .roam-app .rm-settings-panel__contents .rm-extensions-installed__header,
+body.rm-dark-theme .roam-app .rm-settings-panel__contents .rm-extension-installed__name {
+    color: var(--text-color) !important;
+}
+
+/* 夜间：panel-config（第三方插件设置页） */
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config {
+    background: var(--embed-bg) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* 勿删（实测 2026-09）：删掉后 panel-config 内的 h4 会从正文色变为 H2 色——第 13 章稍后写入的
+   ".rm-settings-panel__panel-config ... h4 { heading-h2-color }" 会接替，观感会变 */
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config .rm-settings-panel__section h4,
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config .rm-settings-panel__section .rm-settings-panel__description,
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config .rm-settings-panel__description {
+    color: var(--text-color) !important;
+}
+
+/* 勿删（实测 2026-09）：删掉后 panel-config 描述里的链接会从主色 --m-primary 变为外链紫 --m-link
+   （本章上方通用夜间外链规则接替） */
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config .rm-settings-panel__description a {
+    color: var(--color-primary) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-settings .rm-settings-panel .rm-select-wrapper,
+body.rm-dark-theme .roam-app .rm-settings .rm-settings-panel .rm-select-wrapper .bp3-button {
+    background-color: var(--embed-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config input.rm-settings-panel__value,
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config input[type="text"],
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config input[type="password"],
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config .rm-settings__permissions-button,
+body.rm-dark-theme .roam-app .rm-settings-panel__panel-config .bp3-button.bp3-minimal.rm-settings__permissions-button {
+    background: var(--embed-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+/* 夜间：右侧任意 section 兜底 */
+
+body.rm-dark-theme .roam-app .rm-settings-panel__contents .rm-settings-panel__section h4 {
+    color: var(--heading-h2-color) !important;
+}
+
+body .roam-app .rm-command-palette .bp3-input {
+    background-color: var(--page-color) !important;
+    color: var(--text-color) !important;
+    border-color: transparent !important;
+}
+
+body .roam-app .rm-command-palette .bp3-input::placeholder {
+    color: var(--light-text-color) !important;
+}
+
+body .roam-app .rm-command-palette .bp3-input:focus {
+    border-color: var(--color-primary) !important;
+}
+
+body .roam-app .rm-command-palette .search-icon {
+    color: var(--light-text-color) !important;
+}
+
+body .roam-app .rm-command-palette .rm-menu-item {
+    color: var(--text-color) !important;
+}
+
+body .roam-app .rm-command-palette .rm-menu-item .rm-command-palette__label {
+    color: var(--text-color) !important;
+}
+
+body .roam-app .rm-command-palette .rm-menu-item:hover,
+body .roam-app .rm-command-palette .rm-menu-item.rm-menu-item--active {
+    background-color: var(--menu-hover-bg) !important;
+    color: var(--menu-hover-text) !important;
+}
+
+/* :hover/.--active __label：后文"最高优先级覆盖"块仅覆盖 --active，此处补 :hover 分支 */
+body .roam-app .rm-command-palette .rm-menu-item:hover .rm-command-palette__label,
+body .roam-app .rm-command-palette .rm-menu-item.rm-menu-item--active .rm-command-palette__label {
+    color: var(--menu-hover-text) !important;
+}
+
+body .roam-app .DayPicker-Day:not(.DayPicker-Day--selected):hover {
+    background-color: var(--datepicker-day-hover-bg) !important;
+    color: var(--datepicker-day-hover-text) !important;
+}
+
+/* ========================================================= */
+/* 15. Gap-Filling & Global Resets                            */
+/* 已比对 system.css：兜底/selection/滚动条等，与 system 选择器或值不同，全部保留 */
+/* ========================================================= */
+
+html,
+body,
+#app {
+    background: var(--bg-color, var(--m-bg, #F8FBF8)) !important;
+    color: var(--text-color, var(--m-text, #313233));
+}
+
+.roam-app .bp3-input,
+.roam-app .bp3-input-group .bp3-input,
+.roam-app .rm-settings input[type="text"] {
+    background-color: var(--page-color) !important;
+    border-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.roam-app .bp3-input::placeholder,
+.roam-app .bp3-input-group .bp3-input::placeholder,
+.roam-app .rm-settings input[type="text"]::placeholder {
+    color: var(--light-text-color) !important;
+}
+
+.roam-app .bp3-input:focus,
+.roam-app .bp3-input-group .bp3-input:focus,
+.roam-app .rm-settings input[type="text"]:focus {
+    border-color: var(--color-primary) !important;
+}
+
+html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track, oklch(from var(--m-text, #313233) l c h / 0.06));
+}
+
+html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, oklch(from var(--m-primary, #789262) l c h / 0.35));
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover, oklch(from var(--m-primary, #789262) l c h / 0.52));
+}
+
+/* ========================================================= */
+/* 16. References - Borderless Immersion                     */
+/* ========================================================= */
+
+.roam-app .rm-reference-wrapper .rm-reference-container>.flex-h-box strong,
+.roam-app .rm-reference-wrapper .rm-unlinked-reference-container strong,
+.roam-app .rm-reference-wrapper .rm-unlink-aliases strong {
+    color: var(--reference-strong-color) !important;
+}
+
+/* 标题行里被 inline style 写死的夜间浅色：统一回变量 */
+.roam-app .rm-reference-wrapper div[style*="color: rgb(206, 217, 224)"] {
+    color: var(--reference-title-color) !important;
+}
+
+/* 引用页分组容器：收敛内边距，避免出现“块状外框” */
+.rm-ref-page-view,
+.rm-reference-wrapper .rm-title-arrow-wrapper {
+    background: transparent !important;
+}
+
+.rm-reference-wrapper .rm-ref-page-view-title .rm-page__title,
+.rm-reference-wrapper .rm-ref-page-view-title a,
+.rm-reference-wrapper .rm-ref-page-view-title span {
+    color: var(--heading-h2-color) !important;
+}
+
+.roam-app .rm-reference-wrapper .rm-mentions-search .bp3-input,
+.roam-app .rm-reference-wrapper .rm-mentions-search__input.bp3-input {
+    background-color: var(--page-color) !important;
+    border-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.roam-app .rm-reference-wrapper .rm-mentions-search .bp3-input:focus,
+.roam-app .rm-reference-wrapper .rm-mentions-search__input.bp3-input:focus {
+    border-color: var(--color-primary) !important;
+}
+
+.roam-app .rm-reference-wrapper .bp3-button.bp3-minimal {
+    background: transparent !important;
+}
+
+.roam-app .rm-reference-wrapper .bp3-button.bp3-minimal:hover {
+    background: var(--reference-icon-hover-bg) !important;
+}
+
+.roam-app .rm-reference-wrapper .bp3-button.bp3-minimal .bp3-icon,
+.roam-app .rm-reference-wrapper .bp3-icon-standard {
+    color: var(--light-text-color) !important;
+}
+
+.roam-app .rm-reference-wrapper .bp3-button.bp3-minimal:hover .bp3-icon,
+.roam-app .rm-reference-wrapper .bp3-button.bp3-minimal:hover .bp3-icon-standard {
+    color: var(--color-primary) !important;
+}
+
+/* rm-inline-references：块引用内联展开界面，配色统一主题变量 */
+.roam-app .rm-inline-references {
+    background-color: var(--embed-bg);
+    color: var(--text-color);
+}
+
+.roam-app .rm-inline-references .rm-zoom-path .rm-zoom-item,
+.roam-app .rm-inline-references .rm-zoom .rm-zoom-item {
+    color: var(--light-text-color);
+}
+
+.roam-app .rm-inline-references .rm-zoom-path .rm-zoom-item .rm-zoom-item-content.rm-zoom-collapsed-item {
+    background-color: oklch(from var(--m-primary) l c h / 0.15);
+    color: var(--text-color);
+}
+
+.roam-app .rm-inline-references .rm-zoom.zoom-path-view .rm-zoom-mask {
+    background-color: var(--page-color);
+}
+
+.roam-app .rm-inline-references .rm-filtered-out {
+    color: var(--light-text-color);
+}
+
+.roam-app .rm-inline-references .block-ref-count-button.rm-active {
+    background-color: var(--solid-primary-bg);
+    color: var(--on-accent);
+}
+
+.roam-app .rm-inline-references .rm-filter-popup-button .bp3-icon,
+.roam-app .rm-inline-references .rm-zoom-chevron {
+    color: var(--light-text-color);
+}
+
+.roam-app .rm-inline-references .squish,
+.roam-app .rm-inline-references div[style*="color: rgb(138, 155, 168)"] {
+    color: var(--light-text-color) !important;
+}
+
+.roam-app .rm-inline-references .squish svg {
+    fill: currentColor;
+}
+
+body.rm-dark-theme .roam-app .rm-inline-references .rm-zoom.zoom-path-view .rm-zoom-mask {
+    background-color: transparent;
+}
+
+.roam-app .rm-embed-container .rm-inline-references {
+    background-color: inherit;
+}
+
+/* 日间模式：正文区引用/提及面板内 .rm-reference-item 与夜间一致，悬浮无背景 */
+body:not(.rm-dark-theme) .roam-app .roam-article .rm-reference-wrapper .rm-reference-item,
+body:not(.rm-dark-theme) .roam-app .roam-article .rm-reference-wrapper .rm-reference-item:hover {
+    background: transparent !important;
+}
+
+/* 夜间模式：引用区无边界/沉浸式，强制去除所有分割线与阴影 */
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-reference-main,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-reference-main__child-wrapper,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-reference-container,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-reference-container>.flex-h-box,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-unlinked-reference-container,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-unlinked-reference-container>.flex-h-box,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-mentions,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-ref-page-view,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-title-arrow-wrapper,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-unlink-aliases,
+body.rm-dark-theme .roam-app .roam-article .rm-reference-wrapper .rm-reference-item {
+    background: transparent !important;
+}
+
+/* ========================================================= */
+/* 17. Command Palette（最高优先级覆盖，含 portaled / 扩展注入后的样式） */
+/* 同时匹配 .roam-app 内 与 body 直下，确保生效              */
+/* 说明：每条规则故意写两遍选择器（带/不带 .roam-app）以覆盖 portaled 元素，勿当重复删其一 */
+/* ========================================================= */
+html body .roam-app .rm-command-palette .rm-command-palette__shortcut,
+html body .rm-command-palette .rm-command-palette__shortcut {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+html body .roam-app .rm-command-palette .rm-menu-item:hover .rm-command-palette__shortcut,
+html body .roam-app .rm-command-palette .rm-menu-item.rm-menu-item--active .rm-command-palette__shortcut,
+html body .rm-command-palette .rm-menu-item:hover .rm-command-palette__shortcut,
+html body .rm-command-palette .rm-menu-item.rm-menu-item--active .rm-command-palette__shortcut {
+    background-color: transparent !important;
+    color: var(--menu-hover-text) !important;
+}
+
+html body .roam-app .rm-command-palette .rm-command-palette__footer,
+html body .rm-command-palette .rm-command-palette__footer {
+    background-color: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+html body .roam-app .rm-command-palette .rm-command-palette__footer-title,
+html body .rm-command-palette .rm-command-palette__footer-title {
+    color: var(--text-color) !important;
+}
+
+html body .roam-app .rm-command-palette .bcp-sort-label,
+html body .rm-command-palette .bcp-sort-label {
+    color: var(--light-text-color) !important;
+}
+
+html body .roam-app .rm-command-palette .bcp-sort-button,
+html body .rm-command-palette .bcp-sort-button {
+    background-color: transparent !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+html body .roam-app .rm-command-palette .bcp-sort-button:hover,
+html body .rm-command-palette .bcp-sort-button:hover {
+    background-color: var(--menu-hover-bg) !important;
+    color: var(--menu-hover-text) !important;
+    border-color: var(--color-subtle-border) !important;
+}
+
+html body .roam-app .rm-command-palette .bcp-sort-button[aria-pressed="true"],
+html body .rm-command-palette .rm-command-palette .bcp-sort-button[aria-pressed="true"],
+html body .rm-command-palette .bcp-sort-button[aria-pressed="true"],
+html body .rm-command-palette .bcp-sort-button[data-active="1"],
+html body .roam-app .rm-command-palette .bcp-sort-button[data-active="1"],
+html body .rm-command-palette .rm-command-palette .bcp-sort-button[data-active="1"] {
+    background-color: var(--menu-hover-bg) !important;
+    color: var(--menu-hover-text) !important;
+    border-color: var(--color-primary) !important;
+}
+
+html body .roam-app .rm-command-palette .rm-menu-item.rm-menu-item--active,
+html body .rm-command-palette .rm-menu-item.rm-menu-item--active {
+    background-color: var(--menu-hover-bg) !important;
+    color: var(--menu-hover-text) !important;
+}
+
+html body .roam-app .rm-command-palette .rm-command-palette__scroll-container .rm-command-palette__menu .rm-menu-item--active,
+html body .rm-command-palette .rm-command-palette__scroll-container .rm-command-palette__menu .rm-menu-item--active {
+    background-color: var(--menu-hover-bg) !important;
+    color: var(--menu-hover-text) !important;
+}
+
+html body .roam-app .rm-command-palette .rm-command-palette__scroll-container .rm-command-palette__menu .rm-menu-item--active .rm-command-palette__label,
+html body .roam-app .rm-command-palette .rm-command-palette__scroll-container .rm-command-palette__menu .rm-menu-item--active .rm-command-palette__shortcut,
+html body .rm-command-palette .rm-command-palette__scroll-container .rm-command-palette__menu .rm-menu-item--active .rm-command-palette__label,
+html body .rm-command-palette .rm-command-palette__scroll-container .rm-command-palette__menu .rm-menu-item--active .rm-command-palette__shortcut {
+    background-color: transparent !important;
+    color: var(--menu-hover-text) !important;
+}
+
+/* ========================================================= */
+/* 18. PDF 与杂项修复（PDF 面板 / #sup 脚注 / rm-table / ProseMirror） */
+/* 插件动态渲染，保留；PDF 工具条是插件自绘的浅色面板，故用黑色而非主题变量 */
+/* ========================================================= */
+
+/* PDF 工具栏内 div：黑色 + body 字体（展示/编辑一致；black 为刻意硬编码，理由见上方横幅） */
+.roam-app .rm-pdf-toolbar div:not(.rm-topbar):not(.rm-topbar-zen) {
+    color: black;
+    font-family: var(--body-font);
+}
+
+/* 夜间模式：PDF 工具栏背景与主题一致 */
+body.rm-dark-theme .roam-app .rm-pdf-toolbar {
+    background-color: var(--bg-color) !important;
+}
+
+/* 夜间模式：PDF 高亮提示 tip 背景适配为主题色 */
+body.rm-dark-theme .roam-app .rm-pdf-ghost-highlight-tip,
+body.rm-dark-theme .rm-pdf-ghost-highlight-tip {
+    background-color: var(--m-surface) !important;
+    color: var(--text-color) !important;
+}
+
+/* PDF 文档内搜索框（rm-pdf-find）：黑色 + body 字体 */
+.roam-app .rm-pdf-find,
+.roam-app .rm-pdf-find input,
+.roam-app .rm-pdf-find .rm-result-count,
+.roam-app .rm-pdf-find .bp3-button {
+    color: black;
+    font-family: var(--body-font);
+}
+
+.roam-app .rm-pdf-find input::placeholder {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* #sup 脚注上标：去除 ^^…^^ 高亮背景，保持干净的上标样式 */
+.rm-page-ref[data-tag="sup"]~.rm-highlight,
+span[data-tag="sup"]~.rm-highlight,
+.roam-app .rm-page-ref[data-tag="sup"]~.rm-highlight {
+    background: none !important;
+}
+
+/* 夜间：修复 rm-table 默认白底 */
+body.rm-dark-theme .roam-app .rm-table table {
+    background-color: var(--page-color) !important;
+}
+
+/* 夜间：修复 ProseMirror 编辑器白底 */
+body.rm-dark-theme .roam-app .ProseMirror.rm-pm-editor {
+    background-color: var(--page-color) !important;
+}
+
+/* ========================================================= */
+/* 19. Excalidraw（插件动态渲染，保留）                        */
+/* 已确认存活：Roam.js 切主题时 toggle .theme--dark（syncExcalidrawTheme）； */
+/* 色值系插件面板专用硬编码（属既有基线）；--swatch-color 由 Excalidraw 逐色块内联注入 */
+/* ========================================================= */
+
+/* Excalidraw fullscreen panel: dark mode color fixes */
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left,
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .panelColumn {
+    background-color: #2f3744 !important;
+    border-color: #4b5566 !important;
+    color: #e6eae9 !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left :is(h3, legend, .control-label, .zero-label, .value-bubble) {
+    color: #e6eae9 !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left :is(fieldset, .App-toolbar__divider) {
+    border-color: #596273 !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .buttonList :is(label, button, .ToolIcon, .zIndexButton) {
+    background-color: #3a4352 !important;
+    border-color: #596273 !important;
+    color: #dce2e8 !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .buttonList :is(label.active, button.active) {
+    background-color: #54509a !important;
+    border-color: #7e8cd7 !important;
+    color: #f1f4f8 !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .color-picker__button-outline {
+    border-color: #8b93a6 !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .color-picker__button {
+    background-color: var(--swatch-color) !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .color-picker__button .color-picker__button-outline {
+    background-color: var(--swatch-color) !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .color-picker__button.is-transparent,
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .color-picker__button.is-transparent .color-picker__button-outline {
+    background-color: transparent !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.dropdown-menu-container .color-picker__button {
+    background-color: var(--swatch-color) !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.dropdown-menu-container .color-picker__button .color-picker__button-outline {
+    background-color: var(--swatch-color) !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.dropdown-menu-container .color-picker__button.is-transparent,
+body.rm-dark-theme .excalidraw.theme--dark .Island.dropdown-menu-container .color-picker__button.is-transparent .color-picker__button-outline {
+    background-color: transparent !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .range-input {
+    background-color: #7d78cc !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .range-input::-webkit-slider-thumb {
+    background-color: #a6acb7 !important;
+    border-color: #a6acb7 !important;
+}
+
+body.rm-dark-theme .excalidraw.theme--dark .Island.App-menu__left .range-input::-moz-range-thumb {
+    background-color: #a6acb7 !important;
+    border-color: #a6acb7 !important;
+}
+
+/* ========================================================= */
+/* 20. Mind Map (RoamJS Mindmap + markmap；插件动态渲染，保留) */
+/* 抽屉/容器随主题；节点文字与链接、行内代码覆盖 markmap 硬编码 */
+/* 保留 markmap 枝干调色板（path/rect/circle 的 stroke/fill） */
+/* ========================================================= */
+
+/* 底部抽屉与标题（适配 bp3-drawer + roamjs-mindmap） */
+.bp3-drawer.bp3-position-bottom:has(#roamjs-mindmap-container),
+.bp3-drawer.bp3-position-bottom:has(#roamjs-mindmap-container) .bp3-drawer-header {
+    background: var(--page-color) !important;
+    border-color: var(--color-subtle-border) !important;
+    color: var(--text-color) !important;
+}
+
+.bp3-drawer:has(#roamjs-mindmap-container) .bp3-heading {
+    color: var(--text-color) !important;
+    font-family: var(--heading-font) !important;
+}
+
+/* 思维导图容器与 SVG 背景 */
+#roamjs-mindmap-container,
+#roamjs-markmap {
+    background: var(--page-color) !important;
+}
+
+/* 节点文字：markmap foreignObject 内置 font: 300 16px/20px sans-serif，仅改字体族与颜色 */
+#roamjs-markmap .roamjs-mindmap-node,
+#roamjs-markmap foreignObject > div {
+    color: var(--text-color) !important;
+    font-family: var(--ui-font) !important;
+}
+
+/* 节点内行内代码：覆盖 markmap 内联硬编码 color:#555 / background-color:#f0f0f0 */
+#roamjs-markmap foreignObject code {
+    color: var(--inline-code-color) !important;
+    background-color: var(--inline-code-bg) !important;
+    font-family: var(--code-font) !important;
+}
+
+/* 节点内链接：覆盖 markmap 内联硬编码 #0097e6 / #00a8ff */
+#roamjs-markmap foreignObject a {
+    color: var(--m-link) !important;
+}
+
+#roamjs-markmap foreignObject a:hover {
+    color: var(--m-link-hover) !important;
+}
+
+/* 节点内 KaTeX 公式跟随主题文字色 */
+#roamjs-markmap foreignObject .katex,
+#roamjs-markmap foreignObject .katex-display {
+    color: var(--text-color) !important;
+}
+
+/* 夜间：纵向 Tab 文字色——只保留"全局（非 .roam-app）"变体，用于 portaled / 扩展注入的 Tab；
+   .roam-app 内的同名变体与第 14 章规则选择器重叠且声明同值，2026-09 已删（实测 12 项计算值零变化） */
+body.rm-dark-theme .bp3-tabs.bp3-vertical > .bp3-tab-list .bp3-tab,
+body.rm-dark-theme .bp3-tabs.bp3-vertical > .bp3-tab-list .bp3-tab-copy,
+body.rm-dark-theme .bp3-tabs.bp3-vertical > .bp3-tab-list .bp3-tab-copy.text-neutral-dark {
+    color: var(--text-color) !important;
+}
+
+body.rm-dark-theme .bp3-tabs.bp3-vertical > .bp3-tab-list .bp3-tab:hover {
+    background: var(--sidebar-hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+/* 节点展开/收起圆点：仅让内填随主题（stroke 保留 markmap 枝干色） */
+#roamjs-markmap g > circle {
+    fill: var(--page-color) !important;
+}
+
+/* 第二阶段：阅读区域的宽度与标题、引用区间距。 */
+.roam-app .roam-article {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+
+.roam-app .roam-article .rm-title-display-container {
+    margin-bottom: 12px;
+}
+
+.roam-app .roam-article .rm-reference-wrapper {
+    padding-top: 8px;
+}
+
+/* ========================================================= */
+/* 21. Tag Prefix Hidden（原 roam/js「Tag Display Tweak」并入 CSS） */
+/* 展示层隐藏标签前缀 #，不改 data-tag 与引用关系；日夜通用  */
+/* 原实现是运行时注入 <style>，合并后省掉一个加载期注入器     */
+/* ========================================================= */
+
+.roam-app span.rm-page-ref--tag .rm-page-ref__brackets,
+.roam-app span.rm-page-ref[data-tag] .rm-page-ref__brackets {
+    display: none !important;
+}
+
+.roam-app span.rm-page-ref--tag::before,
+.roam-app span.rm-page-ref[data-tag]::before {
+    content: "" !important;
+    display: none !important;
+}
+
+.roam-app span.rm-page-ref--tag .rm-page-ref__prefix,
+.roam-app span.rm-page-ref[data-tag] .rm-page-ref__prefix {
+    display: none !important;
+}
